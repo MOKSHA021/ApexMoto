@@ -1,0 +1,149 @@
+# ============================================================================
+# ApexMoto — Docker Compose (Development)
+# Premium motorcycle intelligence platform
+# ============================================================================
+
+services:
+
+  # --------------------------------------------------------------------------
+  # PostgreSQL 16
+  # --------------------------------------------------------------------------
+  postgres:
+    image: postgres:16-alpine
+    container_name: apexmoto-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: apexmoto
+      POSTGRES_USER: apexmoto
+      POSTGRES_PASSWORD: apexmoto_secret
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U apexmoto"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # --------------------------------------------------------------------------
+  # Redis 7 — Caching Layer
+  # --------------------------------------------------------------------------
+  redis:
+    image: redis:7-alpine
+    container_name: apexmoto-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # --------------------------------------------------------------------------
+  # RabbitMQ 3.13 — Message Broker (with management UI)
+  # --------------------------------------------------------------------------
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: apexmoto-rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: apexmoto
+      RABBITMQ_DEFAULT_PASS: apexmoto_secret
+    ports:
+      - "5672:5672"     # AMQP protocol
+      - "15672:15672"   # Management UI
+    volumes:
+      - rabbitmqdata:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "check_port_connectivity"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+
+  # --------------------------------------------------------------------------
+  # Selenium Hub + Chrome Node — Headless browser for scraping
+  # --------------------------------------------------------------------------
+  selenium-hub:
+    image: selenium/hub:4.21
+    container_name: apexmoto-selenium-hub
+    restart: unless-stopped
+    ports:
+      - "4442:4442"
+      - "4443:4443"
+      - "4444:4444"
+
+  chrome-node:
+    image: selenium/node-chrome:4.21
+    container_name: apexmoto-chrome
+    restart: unless-stopped
+    depends_on:
+      - selenium-hub
+    environment:
+      SE_EVENT_BUS_HOST: selenium-hub
+      SE_EVENT_BUS_PUBLISH_PORT: 4442
+      SE_EVENT_BUS_SUBSCRIBE_PORT: 4443
+      SE_NODE_MAX_SESSIONS: 3
+    shm_size: "2gb"
+
+  # --------------------------------------------------------------------------
+  # Backend — Spring Boot 3.x (Java 21)
+  # --------------------------------------------------------------------------
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: apexmoto-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      selenium-hub:
+        condition: service_started
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/apexmoto
+      SPRING_DATASOURCE_USERNAME: apexmoto
+      SPRING_DATASOURCE_PASSWORD: apexmoto_secret
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_USERNAME: apexmoto
+      SPRING_RABBITMQ_PASSWORD: apexmoto_secret
+      SELENIUM_HUB_URL: http://selenium-hub:4444/wd/hub
+      JWT_SECRET: apexmoto-dev-jwt-secret-change-in-production-256bit
+    ports:
+      - "8080:8080"
+
+  # --------------------------------------------------------------------------
+  # Frontend — Next.js 14+ (Node 20)
+  # --------------------------------------------------------------------------
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: apexmoto-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      INTERNAL_API_URL: http://backend:8080
+      NEXT_PUBLIC_API_URL: http://localhost:8080
+      NEXTAUTH_URL: http://localhost:3000
+      NEXTAUTH_SECRET: apexmoto-dev-nextauth-secret-change-in-production
+    ports:
+      - "3000:3000"
+
+volumes:
+  pgdata:
+    driver: local
+  redisdata:
+    driver: local
+  rabbitmqdata:
+    driver: local

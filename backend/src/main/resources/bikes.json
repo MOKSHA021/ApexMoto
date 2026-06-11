@@ -1,0 +1,2452 @@
+[
+  {
+    "make": "TVS",
+    "model": "Apache RTR 160 4V",
+    "style": "NAKED",
+    "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Apache_rtr_310.jpg",
+    "tagLine": "The Ultimate NAKED Machine",
+    "basePrice": 125000,
+    "specs2024": {
+      "engine": {
+        "capacity_cc": 159.7,
+        "cylinders": 1,
+        "max_power": "17.55 bhp @ 9250 rpm",
+        "max_torque": "14.73 Nm @ 7250 rpm",
+        "type": "Oil Cooled, 4-Valve, Single Cylinder"
+      },
+      "performance": {
+        "top_speed": "114 km/h",
+        "zero_to_sixty": "4.8 sec",
+        "zero_to_hundred": "15.9 sec"
+      },
+      "fuel_system": {
+        "type": "Fuel Injection",
+        "tank_capacity": "12 L",
+        "mileage": "45 kmpl"
+      },
+      "transmission": {
+        "gears": 5,
+        "drive_type": "Chain",
+        "quick_shifter": false,
+        "slipper_clutch": false
+      },
+      "suspension": {
+        "front_type": "Telescopic Fork",
+        "rear_type": "Showa Monoshock"
+      },
+      "brakes": {
+        "front_disc_size": "270mm",
+        "abs_type": "Single-Channel ABS"
+      },
+      "tyres_wheels": {
+        "front_tyre": "90/90-17",
+        "rear_tyre": "130/70-17",
+        "wheel_type": "Alloy"
+      },
+      "dimensions": {
+        "kerb_weight": "146 kg",
+        "seat_height": "800 mm",
+        "ground_clearance": "180 mm"
+      },
+      "chassis": {
+        "frame_type": "Double Cradle Split Synchro Stiff Frame"
+      },
+      "electronics": {
+        "traction_control": false,
+        "riding_modes": "Sport, Urban, Rain"
+      },
+      "lighting_cluster": {
+        "headlamp_type": "LED",
+        "display_type": "Digital LCD with SmartXonnect"
+      },
+      "comfort_safety": {
+        "seat_type": "Single Piece",
+        "hazard_lights": false
+      },
+      "ownership": {
+        "service_interval": "3,000 km",
+        "warranty": "5 years / 60,000 km"
+      }
+    }
+  },
+  {
+    "make": "TVS",
+    "model": "Apache RTR 200 4V",
+    "style": "NAKED",
+    "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Apache_rtr_310.jpg",
+    "tagLine": "The Ultimate NAKED Machine",
+    "basePrice": 147000,
+    "specs2024": {
+      "engine": {
+        "capacity_cc": 197.75,
+        "cylinders": 1,
+        "max_power": "20.82 bhp @ 9000 rpm",
+        "max_torque": "17.25 Nm @ 7250 rpm",
+        "type": "Oil Cooled, 4-Valve"
+      },
+      "performance": {
+        "top_speed": "127 km/h",
+        "zero_to_sixty": "3.9 sec",
+        "zero_to_hundred": "12.1 sec"
+      },
+      "fuel_system": {
+        "type": "Fuel Injection",
+        "tank_capacity": "12 L",
+        "mileage": "38 kmpl"
+      },
+      "transmission": {
+        "gears": 5,
+        "drive_type": "Chain",
+        "quick_shifter": false,
+        "slipper_clutch": true
+      },
+      "suspension": {
+        "front_type": "Showa Telescopic Fork (Adjustable)",
+        "rear_type": "Showa Monoshock"
+      },
+      "brakes": {
+        "front_disc_size": "270mm",
+        "abs_type": "Dual-Channel ABS"
+      },
+      "tyres_wheels": {
+        "front_tyre": "90/90-17",
+        "rear_tyre": "130/70-17",
+        "wheel_type": "Alloy"
+      },
+      "dimensions": {
+        "kerb_weight": "152 kg",
+        "seat_height": "800 mm",
+        "ground_clearance": "180 mm"
+      },
+      "chassis": {
+        "frame_type": "Double Cradle Split Synchro Stiff Frame"
+      },
+      "electronics": {
+        "traction_control": false,
+        "riding_modes": "Sport, Urban, Rain"
+      },
+      "lighting_cluster": {
+        "headlamp_type": "LED",
+        "display_type": "Digital LCD with SmartXonnect"
+      },
+      "comfort_safety": {
+        "seat_type": "Split Seat",
+        "hazard_lights": false
+      },
+      "ownership": {
+        "service_interval": "3,000 km",
+        "warranty": "5 years / 60,000 km"
+      }
+    }
+  },
+  {
+    "make": "Bajaj",
+    "model": "Pulsar NS200",
+    "style": "NAKED",
+    "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Bajaj-NS400Z.jpg/3840px-Bajaj-NS400Z.jpg",
+    "tagLine": "The Ultimate NAKED Machine",
+    "basePrice": 142000,
+    "specs2024": {
+      "engine": {
+        "capacity_cc": 199.5,
+        "cylinders": 1,
+        "max_power": "24.5 bhp @ 9750 rpm",
+        "max_torque": "18.74 Nm @ 8000 rpm",
+        "type": "Liquid Cooled, 4-Valve, Triple Spark"
+      },
+      "performance": {
+        "top_speed": "136 km/h",
+        "zero_to_sixty": "3.8 sec",
+        "zero_to_hundred": "10.5 sec"
+      },
+      "fuel_system": {
+        "type": "Fuel Injection",
+        "tank_capacity": "12 L",
+        "mileage": "36 kmpl"
+      },
+      "transmission": {
+        "gears": 6,
+        "drive_type": "Chain",
+        "quick_shifter": false,
+        "slipper_clutch": false
+      },
+      "suspension": {
+        "front_type": "USD Fork",
+        "rear_type": "Nitrox Monoshock"
+      },
+      "brakes": {
+        "front_disc_size": "300mm",
+        "abs_type": "Dual-Channel ABS"
+      },
+      "tyres_wheels": {
+        "front_tyre": "100/80-17",
+        "rear_tyre": "130/70-17",
+        "wheel_type": "Alloy"
+      },
+      "dimensions": {
+        "kerb_weight": "158 kg",
+        "seat_height": "805 mm",
+        "ground_clearance": "168 mm"
+      },
+      "chassis": {
+        "frame_type": "Perimeter Frame"
+      },
+      "electronics": {
+        "traction_control": false,
+        "riding_modes": "N/A"
+      },
+      "lighting_cluster": {
+        "headlamp_type": "Halogen (New model has LED)",
+        "display_type": "Semi-Digital"
+      },
+      "comfort_safety": {
+        "seat_type": "Split Seat",
+        "hazard_lights": false
+      },
+      "ownership": {
+        "service_interval": "5,000 km",
+        "warranty": "5 years / 75,000 km"
+      }
+    }
+  },
+  {
+    "make": "Yamaha",
+    "model": "MT-15 V2",
+    "style": "NAKED",
+    "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/2018_Yamaha_MT-15.jpg",
+    "tagLine": "The Ultimate NAKED Machine",
+    "basePrice": 168000,
+    "specs2024": {
+      "engine": {
+        "capacity_cc": 155,
+        "cylinders": 1,
+        "max_power": "18.4 bhp @ 10000 rpm",
+        "max_torque": "14.1 Nm @ 7500 rpm",
+        "type": "Liquid Cooled, 4-Valve, VVA"
+      },
+      "performance": {
+        "top_speed": "130 km/h",
+        "zero_to_sixty": "4.1 sec",
+        "zero_to_hundred": "13.0 sec"
+      },
+      "fuel_system": {
+        "type": "Fuel Injection",
+        "tank_capacity": "10 L",
+        "mileage": "48 kmpl"
+      },
+      "transmission": {
+        "gears": 6,
+        "drive_type": "Chain",
+        "quick_shifter": false,
+        "slipper_clutch": true
+      },
+      "suspension": {
+        "front_type": "37mm USD Fork",
+        "rear_type": "Linked Monoshock"
+      },
+      "brakes": {
+        "front_disc_size": "282mm",
+        "abs_type": "Dual-Channel ABS"
+      },
+      "tyres_wheels": {
+        "front_tyre": "100/80-17",
+        "rear_tyre": "140/70-R17 Radial",
+        "wheel_type": "Alloy"
+      },
+      "dimensions": {
+        "kerb_weight": "141 kg",
+        "seat_height": "810 mm",
+        "ground_clearance": "170 mm"
+      },
+      "chassis": {
+        "frame_type": "Deltabox Frame"
+      },
+      "electronics": {
+        "traction_control": true,
+        "riding_modes": "N/A"
+      },
+      "lighting_cluster": {
+        "headlamp_type": "LED Projector",
+        "display_type": "LCD with Y-Connect"
+      },
+      "comfort_safety": {
+        "seat_type": "Single Piece",
+        "hazard_lights": false
+      },
+      "ownership": {
+        "service_interval": "4,000 km",
+        "warranty": "2 years / 30,000 km"
+      }
+    }
+  },
+  {
+    "make": "Yamaha",
+    "model": "R15 V4",
+    "style": "SPORT",
+    "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Yamaha_R15_V3.0.jpg/3840px-Yamaha_R15_V3.0.jpg",
+    "tagLine": "The Ultimate SPORT Machine",
+    "basePrice": 182000,
+    "specs2024": {
+      "engine": {
+        "capacity_cc": 155,
+        "cylinders": 1,
+        "max_power": "18.4 bhp @ 10000 rpm",
+        "max_torque": "14.2 Nm @ 7500 rpm",
+        "type": "Liquid Cooled, 4-Valve, VVA"
+      },
+      "performance": {
+        "top_speed": "140 km/h",
+        "zero_to_sixty": "3.9 sec",
+        "zero_to_hundred": "11.5 sec"
+      },
+      "fuel_system": {
+        "type": "Fuel Injection",
+        "tank_capacity": "11 L",
+        "mileage": "45 kmpl"
+      },
+      "transmission": {
+        "gears": 6,
+        "drive_type": "Chain",
+        "quick_shifter": true,
+        "slipper_clutch": true
+      },
+      "suspension": {
+        "front_type": "37mm USD Fork",
+        "rear_type": "Linked Monoshock"
+      },
+      "brakes": {
+        "front_disc_size": "282mm",
+        "abs_type": "Dual-Channel ABS"
+      },
+      "tyres_wheels": {
+        "front_tyre": "100/80-17",
+        "rear_tyre": "140/70-R17 Radial",
+        "wheel_type": "Alloy"
+      },
+      "dimensions": {
+        "kerb_weight": "141 kg",
+        "seat_height": "815 mm",
+        "ground_clearance": "170 mm"
+      },
+      "chassis": {
+        "frame_type": "Deltabox Frame"
+      },
+      "electronics": {
+        "traction_control": true,
+        "riding_modes": "Track, Street"
+      },
+      "lighting_cluster": {
+        "headlamp_type": "LED Projector",
+        "display_type": "LCD with Y-Connect"
+      },
+      "comfort_safety": {
+        "seat_type": "Split Seat",
+        "hazard_lights": true
+      },
+      "ownership": {
+        "service_interval": "4,000 km",
+        "warranty": "2 years / 30,000 km"
+      }
+    }
+  },
+  {
+    "make": "Hero",
+    "model": "Xpulse 200 4V",
+    "style": "ADVENTURE",
+    "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Hero_MotoCorp.svg/250px-Hero_MotoCorp.svg.png",
+    "tagLine": "The Ultimate ADVENTURE Machine",
+    "basePrice": 146000,
+    "specs2024": {
+      "engine": {
+        "capacity_cc": 199.6,
+        "cylinders": 1,
+        "max_power": "19.1 bhp @ 8500 rpm",
+        "max_torque": "17.35 Nm @ 6500 rpm",
+        "type": "Oil Cooled, 4-Valve"
+      },
+      "performance": {
+        "top_speed": "115 km/h",
+        "zero_to_sixty": "4.5 sec",
+        "zero_to_hundred": "16.0 sec"
+      },
+      "fuel_system": {
+        "type": "Fuel Injection",
+        "tank_capacity": "13 L",
+        "mileage": "40 kmpl"
+      },
+      "transmission": {
+        "gears": 5,
+        "drive_type": "Chain",
+        "quick_shifter": false,
+        "slipper_clutch": false
+      },
+      "suspension": {
+        "front_type": "Telescopic Fork, 190mm travel",
+        "rear_type": "Monoshock, 170mm travel"
+      },
+      "brakes": {
+        "front_disc_size": "276mm",
+        "abs_type": "Single-Channel ABS (3 Modes)"
+      },
+      "tyres_wheels": {
+        "front_tyre": "90/90-21",
+        "rear_tyre": "120/80-18",
+        "wheel_type": "Spoke"
+      },
+      "dimensions": {
+        "kerb_weight": "159 kg",
+        "seat_height": "825 mm",
+        "ground_clearance": "220 mm"
+      },
+      "chassis": {
+        "frame_type": "Diamond Frame"
+      },
+      "electronics": {
+        "traction_control": false,
+        "riding_modes": "Road, Off-Road, Rally (ABS modes)"
+      },
+      "lighting_cluster": {
+        "headlamp_type": "LED",
+        "display_type": "Digital LCD with Bluetooth"
+      },
+      "comfort_safety": {
+        "seat_type": "Single Piece",
+        "hazard_lights": false
+      },
+      "ownership": {
+        "service_interval": "3,000 km",
+        "warranty": "5 years / 70,000 km"
+      }
+    }
+  },
+  {
+    "make": "Suzuki",
+    "model": "Gixxer SF 250",
+    "style": "SPORT",
+    "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Osaka_Motor_Show_2015_%28136%29_-_Suzuki_GIXXER.JPG",
+    "tagLine": "The Ultimate SPORT Machine",
+    "basePrice": 192000,
+    "specs2024": {
+      "engine": {
+        "capacity_cc": 249,
+        "cylinders": 1,
+        "max_power": "26.5 bhp @ 9300 rpm",
+        "max_torque": "22.2 Nm @ 7300 rpm",
+        "type": "Oil Cooled, 4-Valve (SOCS)"
+      },
+      "performance": {
+        "top_speed": "150 km/h",
+        "zero_to_sixty": "3.3 sec",
+        "zero_to_hundred": "8.8 sec"
+      },
+      "fuel_system": {
+        "type": "Fuel Injection",
+        "tank_capacity": "12 L",
+        "mileage": "38 kmpl"
+      },
+      "transmission": {
+        "gears": 6,
+        "drive_type": "Chain",
+        "quick_shifter": false,
+        "slipper_clutch": false
+      },
+      "suspension": {
+        "front_type": "Telescopic Fork",
+        "rear_type": "Swingarm Monoshock"
+      },
+      "brakes": {
+        "front_disc_size": "300mm",
+        "abs_type": "Dual-Channel ABS"
+      },
+      "tyres_wheels": {
+        "front_tyre": "110/70-17R",
+        "rear_tyre": "150/60-17R",
+        "wheel_type": "Alloy"
+      },
+      "dimensions": {
+        "kerb_weight": "161 kg",
+        "seat_height": "800 mm",
+        "ground_clearance": "165 mm"
+      },
+      "chassis": {
+        "frame_type": "Diamond"
+      },
+      "electronics": {
+        "traction_control": false,
+        "riding_modes": "N/A"
+      },
+      "lighting_cluster": {
+        "headlamp_type": "LED",
+        "display_type": "Digital LCD with Ride Connect"
+      },
+      "comfort_safety": {
+        "seat_type": "Split Seat",
+        "hazard_lights": false
+      },
+      "ownership": {
+        "service_interval": "4,000 km",
+        "warranty": "2 years / 30,000 km"
+      }
+    }
+  },
+  {
+    "make": "Honda",
+    "model": "Hornet 2.0",
+    "style": "NAKED",
+    "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c9/CB350F.jpg",
+    "tagLine": "The Ultimate NAKED Machine",
+    "basePrice": 139000,
+    "specs2024": {
+      "engine": {
+        "capacity_cc": 184.4,
+        "cylinders": 1,
+        "max_power": "17.26 bhp @ 8500 rpm",
+        "max_torque": "15.9 Nm @ 6000 rpm",
+        "type": "Air Cooled, 2-Valve"
+      },
+      "performance": {
+        "top_speed": "115 km/h",
+        "zero_to_sixty": "4.2 sec",
+        "zero_to_hundred": "15.0 sec"
+      },
+      "fuel_system": {
+        "type": "Fuel Injection",
+        "tank_capacity": "12 L",
+        "mileage": "45 kmpl"
+      },
+      "transmission": {
+        "gears": 5,
+        "drive_type": "Chain",
+        "quick_shifter": false,
+        "slipper_clutch": true
+      },
+      "suspension": {
+        "front_type": "USD Fork",
+        "rear_type": "Monoshock"
+      },
+      "brakes": {
+        "front_disc_size": "276mm",
+        "abs_type": "Single-Channel ABS"
+      },
+      "tyres_wheels": {
+        "front_tyre": "110/70-17",
+        "rear_tyre": "140/70-17",
+        "wheel_type": "Alloy"
+      },
+      "dimensions": {
+        "kerb_weight": "142 kg",
+        "seat_height": "790 mm",
+        "ground_clearance": "167 mm"
+      },
+      "chassis": {
+        "frame_type": "Diamond Frame"
+      },
+      "electronics": {
+        "traction_control": false,
+        "riding_modes": "N/A"
+      },
+      "lighting_cluster": {
+        "headlamp_type": "LED",
+        "display_type": "Digital LCD"
+      },
+      "comfort_safety": {
+        "seat_type": "Split Seat",
+        "hazard_lights": true
+      },
+      "ownership": {
+        "service_interval": "4,000 km",
+        "warranty": "3 years / 42,000 km"
+      }
+    }
+  },
+  {
+    "make": "Royal Enfield",
+    "model": "Hunter 350",
+    "style": "NAKED",
+    "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Hunter_350_side_view_India_Model.png/3840px-Hunter_350_side_view_India_Model.png",
+    "tagLine": "The Ultimate NAKED Machine",
+    "basePrice": 149900,
+    "specs2024": {
+      "engine": {
+        "capacity_cc": 349.34,
+        "cylinders": 1,
+        "max_power": "20.2 bhp @ 6100 rpm",
+        "max_torque": "27 Nm @ 4000 rpm",
+        "type": "Air-Oil Cooled, 2-Valve"
+      },
+      "performance": {
+        "top_speed": "114 km/h",
+        "zero_to_sixty": "5.2 sec",
+        "zero_to_hundred": "14.5 sec"
+      },
+      "fuel_system": {
+        "type": "Fuel Injection",
+        "tank_capacity": "13 L",
+        "mileage": "36 kmpl"
+      },
+      "transmission": {
+        "gears": 5,
+        "drive_type": "Chain",
+        "quick_shifter": false,
+        "slipper_clutch": false
+      },
+      "suspension": {
+        "front_type": "41mm Telescopic Fork",
+        "rear_type": "Twin Tube Emulsion Shock"
+      },
+      "brakes": {
+        "front_disc_size": "300mm",
+        "abs_type": "Dual-Channel ABS"
+      },
+      "tyres_wheels": {
+        "front_tyre": "110/70-17",
+        "rear_tyre": "140/70-17",
+        "wheel_type": "Alloy"
+      },
+      "dimensions": {
+        "kerb_weight": "181 kg",
+        "seat_height": "790 mm",
+        "ground_clearance": "150 mm"
+      },
+      "chassis": {
+        "frame_type": "Twin Downtube Spine Frame"
+      },
+      "electronics": {
+        "traction_control": false,
+        "riding_modes": "N/A"
+      },
+      "lighting_cluster": {
+        "headlamp_type": "Halogen",
+        "display_type": "Analogue-Digital"
+      },
+      "comfort_safety": {
+        "seat_type": "Single Piece",
+        "hazard_lights": true
+      },
+      "ownership": {
+        "service_interval": "10,000 km",
+        "warranty": "3 years / 30,000 km"
+      }
+    }
+  },
+  {
+    "make": "Bajaj",
+    "model": "Pulsar N160",
+    "style": "NAKED",
+    "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Bajaj-NS400Z.jpg/3840px-Bajaj-NS400Z.jpg",
+    "tagLine": "The Ultimate NAKED Machine",
+    "basePrice": 130000,
+    "specs2024": {
+      "engine": {
+        "capacity_cc": 164.82,
+        "cylinders": 1,
+        "max_power": "16 bhp @ 8750 rpm",
+        "max_torque": "14.65 Nm @ 6750 rpm",
+        "type": "Oil Cooled, 2-Valve"
+      },
+      "performance": {
+        "top_speed": "115 km/h",
+        "zero_to_sixty": "4.7 sec",
+        "zero_to_hundred": "15.8 sec"
+      },
+      "fuel_system": {
+        "type": "Fuel Injection",
+        "tank_capacity": "14 L",
+        "mileage": "48 kmpl"
+      },
+      "transmission": {
+        "gears": 5,
+        "drive_type": "Chain",
+        "quick_shifter": false,
+        "slipper_clutch": false
+      },
+      "suspension": {
+        "front_type": "Telescopic Fork (USD on new variant)",
+        "rear_type": "Nitrox Monoshock"
+      },
+      "brakes": {
+        "front_disc_size": "300mm",
+        "abs_type": "Dual-Channel ABS"
+      },
+      "tyres_wheels": {
+        "front_tyre": "100/80-17",
+        "rear_tyre": "130/70-17",
+        "wheel_type": "Alloy"
+      },
+      "dimensions": {
+        "kerb_weight": "152 kg",
+        "seat_height": "795 mm",
+        "ground_clearance": "165 mm"
+      },
+      "chassis": {
+        "frame_type": "Tubular Frame"
+      },
+      "electronics": {
+        "traction_control": false,
+        "riding_modes": "N/A"
+      },
+      "lighting_cluster": {
+        "headlamp_type": "LED Projector",
+        "display_type": "Digital LCD"
+      },
+      "comfort_safety": {
+        "seat_type": "Split Seat",
+        "hazard_lights": false
+      },
+      "ownership": {
+        "service_interval": "5,000 km",
+        "warranty": "5 years / 75,000 km"
+      }
+    }
+  },
+  {
+    "make": "Royal Enfield",
+    "model": "Classic 350",
+    "style": "CLASSIC",
+    "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Royal_Enfield_Classic_350_%282017_Model_Year%29.jpg/3840px-Royal_Enfield_Classic_350_%282017_Model_Year%29.jpg",
+    "tagLine": "The Ultimate CLASSIC Machine",
+    "basePrice": 193000,
+    "specs2024": {
+      "engine": {
+        "capacity_cc": 349.34,
+        "cylinders": 1,
+        "max_power": "20.2 bhp @ 6100 rpm",
+        "max_torque": "27 Nm @ 4000 rpm",
+        "type": "Air-Oil Cooled, 2-Valve"
+      },
+      "performance": {
+        "top_speed": "112 km/h",
+        "zero_to_sixty": "5.5 sec",
+        "zero_to_hundred": "15.2 sec"
+      },
+      "fuel_system": {
+        "type": "Fuel Injection",
+        "tank_capacity": "13 L",
+        "mileage": "35 kmpl"
+      },
+      "transmission": {
+        "gears": 5,
+        "drive_type": "Chain",
+        "quick_shifter": false,
+        "slipper_clutch": false
+      },
+      "suspension": {
+        "front_type": "41mm Telescopic Fork",
+        "rear_type": "Twin Tube Emulsion Shock"
+      },
+      "brakes": {
+        "front_disc_size": "300mm",
+        "abs_type": "Dual-Channel ABS"
+      },
+      "tyres_wheels": {
+        "front_tyre": "100/90-19",
+        "rear_tyre": "120/80-18",
+        "wheel_type": "Spoke/Alloy"
+      },
+      "dimensions": {
+        "kerb_weight": "195 kg",
+        "seat_height": "805 mm",
+        "ground_clearance": "170 mm"
+      },
+      "chassis": {
+        "frame_type": "Twin Downtube Spine Frame"
+      },
+      "electronics": {
+        "traction_control": false,
+        "riding_modes": "N/A"
+      },
+      "lighting_cluster": {
+        "headlamp_type": "Halogen",
+        "display_type": "Analogue-Digital"
+      },
+      "comfort_safety": {
+        "seat_type": "Split Seat",
+        "hazard_lights": true
+      },
+      "ownership": {
+        "service_interval": "10,000 km",
+        "warranty": "3 years / 30,000 km"
+      }
+    }
+  },
+  {
+    "make": "Royal Enfield",
+    "model": "Himalayan 450",
+    "style": "ADVENTURE",
+    "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/85/Royal_Enfield_Himalyana_DB2K5445.jpg",
+    "tagLine": "The Ultimate ADVENTURE Machine",
+    "basePrice": 285000,
+    "specs2024": {
+      "engine": {
+        "capacity_cc": 452,
+        "cylinders": 1,
+        "max_power": "40.02 bhp @ 8000 rpm",
+        "max_torque": "40 Nm @ 5500 rpm",
+        "type": "Liquid Cooled, 4-Valve, Sherpa"
+      },
+      "performance": {
+        "top_speed": "155 km/h",
+        "zero_to_sixty": "3.1 sec",
+        "zero_to_hundred": "7.5 sec"
+      },
+      "fuel_system": {
+        "type": "Ride-by-Wire Fuel Injection",
+        "tank_capacity": "17 L",
+        "mileage": "28 kmpl"
+      },
+      "transmission": {
+        "gears": 6,
+        "drive_type": "Chain",
+        "quick_shifter": false,
+        "slipper_clutch": true
+      },
+      "suspension": {
+        "front_type": "43mm Showa USD Fork (200mm travel)",
+        "rear_type": "Linked Monoshock (200mm travel)"
+      },
+      "brakes": {
+        "front_disc_size": "320mm",
+        "abs_type": "Dual-Channel ABS (Switchable)"
+      },
+      "tyres_wheels": {
+        "front_tyre": "90/90-21",
+        "rear_tyre": "140/80-17",
+        "wheel_type": "Spoke (Tubeless ready)"
+      },
+      "dimensions": {
+        "kerb_weight": "196 kg",
+        "seat_height": "825 mm (adjustable)",
+        "ground_clearance": "230 mm"
+      },
+      "chassis": {
+        "frame_type": "Steel Twin Spar Tubular Frame"
+      },
+      "electronics": {
+        "traction_control": false,
+        "riding_modes": "Eco, Performance"
+      },
+      "lighting_cluster": {
+        "headlamp_type": "LED",
+        "display_type": "4-inch TFT with Google Maps"
+      },
+      "comfort_safety": {
+        "seat_type": "Split Seat",
+        "hazard_lights": true
+      },
+      "ownership": {
+        "service_interval": "10,000 km",
+        "warranty": "3 years / 30,000 km"
+      }
+    }
+  },
+  {
+    "make": "KTM",
+    "model": "390 Duke",
+    "style": "NAKED",
+    "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Ktm_duke_390.jpg",
+    "tagLine": "The Ultimate NAKED Machine",
+    "basePrice": 310000,
+    "specs2024": {
+      "engine": {
+        "capacity_cc": 398.6,
+        "cylinders": 1,
+        "max_power": "45.3 bhp @ 8500 rpm",
+        "max_torque": "39 Nm @ 6500 rpm",
+        "type": "Liquid Cooled, 4-Valve, DOHC"
+      },
+      "performance": {
+        "top_speed": "165 km/h",
+        "zero_to_sixty": "2.6 sec",
+        "zero_to_hundred": "5.9 sec"
+      },
+      "fuel_system": {
+        "type": "Ride-by-Wire Fuel Injection",
+        "tank_capacity": "15 L",
+        "mileage": "28 kmpl"
+      },
+      "transmission": {
+        "gears": 6,
+        "drive_type": "Chain",
+        "quick_shifter": true,
+        "slipper_clutch": true
+      },
+      "suspension": {
+        "front_type": "43mm WP APEX USD Fork (Adjustable)",
+        "rear_type": "WP APEX Monoshock (Adjustable)"
+      },
+      "brakes": {
+        "front_disc_size": "320mm",
+        "abs_type": "Dual-Channel Cornering ABS (Supermoto Mode)"
+      },
+      "tyres_wheels": {
+        "front_tyre": "110/70-17",
+        "rear_tyre": "150/60-17",
+        "wheel_type": "Alloy"
+      },
+      "dimensions": {
+        "kerb_weight": "168 kg",
+        "seat_height": "820 mm",
+        "ground_clearance": "183 mm"
+      },
+      "chassis": {
+        "frame_type": "Steel Trellis Frame with Die-Cast Subframe"
+      },
+      "electronics": {
+        "traction_control": true,
+        "riding_modes": "Street, Rain, Track"
+      },
+      "lighting_cluster": {
+        "headlamp_type": "LED",
+        "display_type": "5-inch TFT Color Display"
+      },
+      "comfort_safety": {
+        "seat_type": "Split Seat",
+        "hazard_lights": true
+      },
+      "ownership": {
+        "service_interval": "7,500 km",
+        "warranty": "2 years / 30,000 km"
+      }
+    }
+  },
+  {
+    "make": "Triumph",
+    "model": "Speed 400",
+    "style": "NAKED",
+    "heroImageUrl": "https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=800&q=80",
+    "tagLine": "The Ultimate NAKED Machine",
+    "basePrice": 233000,
+    "specs2024": {
+      "engine": {
+        "capacity_cc": 398.15,
+        "cylinders": 1,
+        "max_power": "39.5 bhp @ 8000 rpm",
+        "max_torque": "37.5 Nm @ 6500 rpm",
+        "type": "Liquid Cooled, 4-Valve, DOHC"
+      },
+      "performance": {
+        "top_speed": "145 km/h",
+        "zero_to_sixty": "2.8 sec",
+        "zero_to_hundred": "6.5 sec"
+      },
+      "fuel_system": {
+        "type": "Ride-by-Wire Fuel Injection",
+        "tank_capacity": "13 L",
+        "mileage": "29 kmpl"
+      },
+      "transmission": {
+        "gears": 6,
+        "drive_type": "Chain",
+        "quick_shifter": false,
+        "slipper_clutch": true
+      },
+      "suspension": {
+        "front_type": "43mm USD Fork",
+        "rear_type": "Monoshock"
+      },
+      "brakes": {
+        "front_disc_size": "300mm",
+        "abs_type": "Dual-Channel ABS"
+      },
+      "tyres_wheels": {
+        "front_tyre": "110/70-R17",
+        "rear_tyre": "150/60-R17",
+        "wheel_type": "Alloy"
+      },
+      "dimensions": {
+        "kerb_weight": "176 kg",
+        "seat_height": "790 mm",
+        "ground_clearance": "158 mm"
+      },
+      "chassis": {
+        "frame_type": "Tubular Steel with Bolt-on Subframe"
+      },
+      "electronics": {
+        "traction_control": true,
+        "riding_modes": "N/A"
+      },
+      "lighting_cluster": {
+        "headlamp_type": "LED",
+        "display_type": "Analogue with LCD Screen"
+      },
+      "comfort_safety": {
+        "seat_type": "Single Piece",
+        "hazard_lights": true
+      },
+      "ownership": {
+        "service_interval": "16,000 km",
+        "warranty": "2 years / Unlimited km"
+      }
+    }
+  },
+  {
+    "make": "Triumph",
+    "model": "Scrambler 400X",
+    "style": "SCRAMBLER",
+    "heroImageUrl": "https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=800&q=80",
+    "tagLine": "The Ultimate SCRAMBLER Machine",
+    "basePrice": 263000,
+    "specs2024": {
+      "engine": {
+        "capacity_cc": 398.15,
+        "cylinders": 1,
+        "max_power": "39.5 bhp @ 8000 rpm",
+        "max_torque": "37.5 Nm @ 6500 rpm",
+        "type": "Liquid Cooled, 4-Valve, DOHC"
+      },
+      "performance": {
+        "top_speed": "140 km/h",
+        "zero_to_sixty": "2.9 sec",
+        "zero_to_hundred": "6.8 sec"
+      },
+      "fuel_system": {
+        "type": "Ride-by-Wire Fuel Injection",
+        "tank_capacity": "13 L",
+        "mileage": "28 kmpl"
+      },
+      "transmission": {
+        "gears": 6,
+        "drive_type": "Chain",
+        "quick_shifter": false,
+        "slipper_clutch": true
+      },
+      "suspension": {
+        "front_type": "43mm USD Fork (150mm travel)",
+        "rear_type": "Monoshock (150mm travel)"
+      },
+      "brakes": {
+        "front_disc_size": "320mm",
+        "abs_type": "Dual-Channel ABS (Switchable)"
+      },
+      "tyres_wheels": {
+        "front_tyre": "100/90-19",
+        "rear_tyre": "140/80-17",
+        "wheel_type": "Alloy"
+      },
+      "dimensions": {
+        "kerb_weight": "185 kg",
+        "seat_height": "835 mm",
+        "ground_clearance": "195 mm"
+      },
+      "chassis": {
+        "frame_type": "Tubular Steel with Bolt-on Subframe"
+      },
+      "electronics": {
+        "traction_control": true,
+        "riding_modes": "N/A"
+      },
+      "lighting_cluster": {
+        "headlamp_type": "LED",
+        "display_type": "Analogue with LCD Screen"
+      },
+      "comfort_safety": {
+        "seat_type": "Split Seat",
+        "hazard_lights": true
+      },
+      "ownership": {
+        "service_interval": "16,000 km",
+        "warranty": "2 years / Unlimited km"
+      }
+    }
+  },
+  {
+    "make": "Bajaj",
+    "model": "Dominar 400",
+    "style": "CRUISER",
+    "heroImageUrl": "https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=800&q=80",
+    "tagLine": "The Ultimate CRUISER Machine",
+    "basePrice": 230000,
+    "specs2024": {
+      "engine": {
+        "capacity_cc": 373.3,
+        "cylinders": 1,
+        "max_power": "39.42 bhp @ 8800 rpm",
+        "max_torque": "35 Nm @ 6500 rpm",
+        "type": "Liquid Cooled, 4-Valve, Triple Spark"
+      },
+      "performance": {
+        "top_speed": "155 km/h",
+        "zero_to_sixty": "2.8 sec",
+        "zero_to_hundred": "7.1 sec"
+      },
+      "fuel_system": {
+        "type": "Fuel Injection",
+        "tank_capacity": "13 L",
+        "mileage": "27 kmpl"
+      },
+      "transmission": {
+        "gears": 6,
+        "drive_type": "Chain",
+        "quick_shifter": false,
+        "slipper_clutch": true
+      },
+      "suspension": {
+        "front_type": "43mm USD Fork",
+        "rear_type": "Nitrox Monoshock"
+      },
+      "brakes": {
+        "front_disc_size": "320mm",
+        "abs_type": "Dual-Channel ABS"
+      },
+      "tyres_wheels": {
+        "front_tyre": "110/70-R17",
+        "rear_tyre": "150/60-R17",
+        "wheel_type": "Alloy"
+      },
+      "dimensions": {
+        "kerb_weight": "193 kg",
+        "seat_height": "800 mm",
+        "ground_clearance": "157 mm"
+      },
+      "chassis": {
+        "frame_type": "Beam Type Perimeter Frame"
+      },
+      "electronics": {
+        "traction_control": false,
+        "riding_modes": "N/A"
+      },
+      "lighting_cluster": {
+        "headlamp_type": "LED",
+        "display_type": "Dual Digital LCD"
+      },
+      "comfort_safety": {
+        "seat_type": "Split Seat",
+        "hazard_lights": false
+      },
+      "ownership": {
+        "service_interval": "5,000 km",
+        "warranty": "5 years / 75,000 km"
+      }
+    }
+  },
+  {
+    "make": "TVS",
+    "model": "Apache RR310",
+    "style": "SPORT",
+    "heroImageUrl": "https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=800&q=80",
+    "tagLine": "The Ultimate SPORT Machine",
+    "basePrice": 272000,
+    "specs2024": {
+      "engine": {
+        "capacity_cc": 312.2,
+        "cylinders": 1,
+        "max_power": "33.5 bhp @ 9700 rpm",
+        "max_torque": "27.3 Nm @ 7700 rpm",
+        "type": "Liquid Cooled, 4-Valve, Reverse Inclined"
+      },
+      "performance": {
+        "top_speed": "160 km/h",
+        "zero_to_sixty": "2.9 sec",
+        "zero_to_hundred": "7.1 sec"
+      },
+      "fuel_system": {
+        "type": "Ride-by-Wire Fuel Injection",
+        "tank_capacity": "11 L",
+        "mileage": "30 kmpl"
+      },
+      "transmission": {
+        "gears": 6,
+        "drive_type": "Chain",
+        "quick_shifter": true,
+        "slipper_clutch": true
+      },
+      "suspension": {
+        "front_type": "KYB USD Fork",
+        "rear_type": "KYB Monoshock"
+      },
+      "brakes": {
+        "front_disc_size": "300mm",
+        "abs_type": "Dual-Channel ABS"
+      },
+      "tyres_wheels": {
+        "front_tyre": "110/70-R17",
+        "rear_tyre": "150/60-R17",
+        "wheel_type": "Alloy"
+      },
+      "dimensions": {
+        "kerb_weight": "174 kg",
+        "seat_height": "810 mm",
+        "ground_clearance": "180 mm"
+      },
+      "chassis": {
+        "frame_type": "Trellis Frame"
+      },
+      "electronics": {
+        "traction_control": false,
+        "riding_modes": "Sport, Track, Urban, Rain"
+      },
+      "lighting_cluster": {
+        "headlamp_type": "Bi-LED Projector",
+        "display_type": "TFT Vertical Screen"
+      },
+      "comfort_safety": {
+        "seat_type": "Split Seat",
+        "hazard_lights": true
+      },
+      "ownership": {
+        "service_interval": "5,000 km",
+        "warranty": "5 years / 60,000 km"
+      }
+    }
+  },
+  {
+    "make": "Harley-Davidson",
+    "model": "X440",
+    "style": "CRUISER",
+    "heroImageUrl": "https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=800&q=80",
+    "tagLine": "The Ultimate CRUISER Machine",
+    "basePrice": 240000,
+    "specs2024": {
+      "engine": {
+        "capacity_cc": 440,
+        "cylinders": 1,
+        "max_power": "27 bhp @ 6000 rpm",
+        "max_torque": "38 Nm @ 4000 rpm",
+        "type": "Air-Oil Cooled, 2-Valve"
+      },
+      "performance": {
+        "top_speed": "130 km/h",
+        "zero_to_sixty": "4.1 sec",
+        "zero_to_hundred": "11.0 sec"
+      },
+      "fuel_system": {
+        "type": "Fuel Injection",
+        "tank_capacity": "13.5 L",
+        "mileage": "35 kmpl"
+      },
+      "transmission": {
+        "gears": 6,
+        "drive_type": "Chain",
+        "quick_shifter": false,
+        "slipper_clutch": true
+      },
+      "suspension": {
+        "front_type": "43mm KYB USD Fork",
+        "rear_type": "Gas filled Twin Shocks"
+      },
+      "brakes": {
+        "front_disc_size": "320mm",
+        "abs_type": "Dual-Channel ABS"
+      },
+      "tyres_wheels": {
+        "front_tyre": "100/90-18",
+        "rear_tyre": "140/70-17",
+        "wheel_type": "Alloy / Spoke (Variant)"
+      },
+      "dimensions": {
+        "kerb_weight": "190.5 kg",
+        "seat_height": "805 mm",
+        "ground_clearance": "170 mm"
+      },
+      "chassis": {
+        "frame_type": "Trellis Frame"
+      },
+      "electronics": {
+        "traction_control": false,
+        "riding_modes": "N/A"
+      },
+      "lighting_cluster": {
+        "headlamp_type": "LED",
+        "display_type": "TFT Display with Bluetooth"
+      },
+      "comfort_safety": {
+        "seat_type": "Single Piece",
+        "hazard_lights": true
+      },
+      "ownership": {
+        "service_interval": "10,000 km",
+        "warranty": "2 years"
+      }
+    }
+  },
+  {
+    "make": "Honda",
+    "model": "CB350 Hness",
+    "style": "CLASSIC",
+    "heroImageUrl": "https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=800&q=80",
+    "tagLine": "The Ultimate CLASSIC Machine",
+    "basePrice": 210000,
+    "specs2024": {
+      "engine": {
+        "capacity_cc": 348.36,
+        "cylinders": 1,
+        "max_power": "20.78 bhp @ 5500 rpm",
+        "max_torque": "30 Nm @ 3000 rpm",
+        "type": "Air Cooled, 4-Stroke"
+      },
+      "performance": {
+        "top_speed": "125 km/h",
+        "zero_to_sixty": "4.5 sec",
+        "zero_to_hundred": "13.5 sec"
+      },
+      "fuel_system": {
+        "type": "PGM-FI",
+        "tank_capacity": "15 L",
+        "mileage": "35 kmpl"
+      },
+      "transmission": {
+        "gears": 5,
+        "drive_type": "Chain",
+        "quick_shifter": false,
+        "slipper_clutch": true
+      },
+      "suspension": {
+        "front_type": "Telescopic Fork",
+        "rear_type": "Twin Shock"
+      },
+      "brakes": {
+        "front_disc_size": "310mm",
+        "abs_type": "Dual-Channel ABS"
+      },
+      "tyres_wheels": {
+        "front_tyre": "100/90-19",
+        "rear_tyre": "130/70-18",
+        "wheel_type": "Alloy"
+      },
+      "dimensions": {
+        "kerb_weight": "181 kg",
+        "seat_height": "800 mm",
+        "ground_clearance": "166 mm"
+      },
+      "chassis": {
+        "frame_type": "Half Duplex Cradle"
+      },
+      "electronics": {
+        "traction_control": true,
+        "riding_modes": "N/A"
+      },
+      "lighting_cluster": {
+        "headlamp_type": "LED",
+        "display_type": "Analogue-Digital with HSVCS"
+      },
+      "comfort_safety": {
+        "seat_type": "Single Piece",
+        "hazard_lights": true
+      },
+      "ownership": {
+        "service_interval": "6,000 km",
+        "warranty": "3 years / 42,000 km"
+      }
+    }
+  },
+  {
+    "make": "Suzuki",
+    "model": "V-Strom SX 250",
+    "style": "ADVENTURE",
+    "heroImageUrl": "https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=800&q=80",
+    "tagLine": "The Ultimate ADVENTURE Machine",
+    "basePrice": 212000,
+    "specs2024": {
+      "engine": {
+        "capacity_cc": 249,
+        "cylinders": 1,
+        "max_power": "26.1 bhp @ 9300 rpm",
+        "max_torque": "22.2 Nm @ 7300 rpm",
+        "type": "Oil Cooled, 4-Valve (SOCS)"
+      },
+      "performance": {
+        "top_speed": "145 km/h",
+        "zero_to_sixty": "3.8 sec",
+        "zero_to_hundred": "9.5 sec"
+      },
+      "fuel_system": {
+        "type": "Fuel Injection",
+        "tank_capacity": "12 L",
+        "mileage": "36 kmpl"
+      },
+      "transmission": {
+        "gears": 6,
+        "drive_type": "Chain",
+        "quick_shifter": false,
+        "slipper_clutch": false
+      },
+      "suspension": {
+        "front_type": "Telescopic Fork",
+        "rear_type": "Swingarm Monoshock"
+      },
+      "brakes": {
+        "front_disc_size": "300mm",
+        "abs_type": "Dual-Channel ABS"
+      },
+      "tyres_wheels": {
+        "front_tyre": "100/90-19",
+        "rear_tyre": "140/70-17",
+        "wheel_type": "Alloy"
+      },
+      "dimensions": {
+        "kerb_weight": "167 kg",
+        "seat_height": "835 mm",
+        "ground_clearance": "205 mm"
+      },
+      "chassis": {
+        "frame_type": "Diamond"
+      },
+      "electronics": {
+        "traction_control": false,
+        "riding_modes": "N/A"
+      },
+      "lighting_cluster": {
+        "headlamp_type": "LED",
+        "display_type": "LCD with Bluetooth"
+      },
+      "comfort_safety": {
+        "seat_type": "Split Seat",
+        "hazard_lights": false
+      },
+      "ownership": {
+        "service_interval": "4,000 km",
+        "warranty": "2 years / 30,000 km"
+      }
+    }
+  },
+  {
+    "make": "Kawasaki",
+    "model": "Ninja ZX-10R",
+    "style": "SPORT",
+    "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Kwasaki_ZX-10R_tokyo.JPG/3840px-Kwasaki_ZX-10R_tokyo.JPG",
+    "tagLine": "The Ultimate SPORT Machine",
+    "basePrice": 1650000,
+    "specs2024": {
+      "engine": {
+        "capacity_cc": 998,
+        "cylinders": 4,
+        "max_power": "200.2 bhp @ 13200 rpm",
+        "max_torque": "114.9 Nm @ 11400 rpm",
+        "type": "Liquid Cooled, In-Line 4"
+      },
+      "performance": {
+        "top_speed": "299 km/h (limited)",
+        "zero_to_sixty": "2.9 sec",
+        "zero_to_hundred": "5.5 sec"
+      },
+      "fuel_system": {
+        "type": "Fuel Injection",
+        "tank_capacity": "17 L",
+        "mileage": "15 kmpl"
+      },
+      "transmission": {
+        "gears": 6,
+        "drive_type": "Chain",
+        "quick_shifter": true,
+        "slipper_clutch": true
+      },
+      "suspension": {
+        "front_type": "43mm Showa BFF USD",
+        "rear_type": "Showa BFRC Lite Monoshock"
+      },
+      "brakes": {
+        "front_disc_size": "330mm",
+        "abs_type": "Cornering ABS (KIBS)"
+      },
+      "tyres_wheels": {
+        "front_tyre": "120/70-ZR17",
+        "rear_tyre": "190/55-ZR17",
+        "wheel_type": "Alloy"
+      },
+      "dimensions": {
+        "kerb_weight": "207 kg",
+        "seat_height": "835 mm",
+        "ground_clearance": "135 mm"
+      },
+      "chassis": {
+        "frame_type": "Twin Spar Cast Aluminium"
+      },
+      "electronics": {
+        "traction_control": true,
+        "riding_modes": "Sport, Road, Rain, Rider"
+      },
+      "lighting_cluster": {
+        "headlamp_type": "LED",
+        "display_type": "TFT Color"
+      },
+      "comfort_safety": {
+        "seat_type": "Split Seat",
+        "hazard_lights": true
+      },
+      "ownership": {
+        "service_interval": "6,000 km",
+        "warranty": "2 years"
+      }
+    }
+  },
+  {
+    "make": "Suzuki",
+    "model": "Hayabusa",
+    "style": "SPORT",
+    "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/de/SUZUKI_Hayabusa_2007TMS.jpg",
+    "tagLine": "The Ultimate SPORT Machine",
+    "basePrice": 1690000,
+    "specs2024": {
+      "engine": {
+        "capacity_cc": 1340,
+        "cylinders": 4,
+        "max_power": "187.3 bhp @ 9700 rpm",
+        "max_torque": "150 Nm @ 7000 rpm",
+        "type": "Liquid Cooled, In-Line 4"
+      },
+      "performance": {
+        "top_speed": "299 km/h (limited)",
+        "zero_to_sixty": "2.8 sec",
+        "zero_to_hundred": "5.4 sec"
+      },
+      "fuel_system": {
+        "type": "Fuel Injection",
+        "tank_capacity": "20 L",
+        "mileage": "17 kmpl"
+      },
+      "transmission": {
+        "gears": 6,
+        "drive_type": "Chain",
+        "quick_shifter": true,
+        "slipper_clutch": true
+      },
+      "suspension": {
+        "front_type": "43mm KYB USD",
+        "rear_type": "KYB Monoshock"
+      },
+      "brakes": {
+        "front_disc_size": "320mm",
+        "abs_type": "Cornering ABS"
+      },
+      "tyres_wheels": {
+        "front_tyre": "120/70-ZR17",
+        "rear_tyre": "190/50-ZR17",
+        "wheel_type": "Alloy"
+      },
+      "dimensions": {
+        "kerb_weight": "266 kg",
+        "seat_height": "800 mm",
+        "ground_clearance": "125 mm"
+      },
+      "chassis": {
+        "frame_type": "Twin Spar Aluminium"
+      },
+      "electronics": {
+        "traction_control": true,
+        "riding_modes": "SDMS (A, B, C)"
+      },
+      "lighting_cluster": {
+        "headlamp_type": "LED",
+        "display_type": "TFT + Analog Dials"
+      },
+      "comfort_safety": {
+        "seat_type": "Split Seat",
+        "hazard_lights": true
+      },
+      "ownership": {
+        "service_interval": "6,000 km",
+        "warranty": "2 years"
+      }
+    }
+  },
+  {
+    "make": "BMW",
+    "model": "S 1000 RR",
+    "style": "SPORT",
+    "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/BMW_S_1000_RR_-_BMW_M_1000_RR_50_Years_M_%2822121615413%29.jpg/3840px-BMW_S_1000_RR_-_BMW_M_1000_RR_50_Years_M_%2822121615413%29.jpg",
+    "tagLine": "The Ultimate SPORT Machine",
+    "basePrice": 2050000,
+    "specs2024": {
+      "engine": {
+        "capacity_cc": 999,
+        "cylinders": 4,
+        "max_power": "206.5 bhp @ 13750 rpm",
+        "max_torque": "113 Nm @ 11000 rpm",
+        "type": "Liquid Cooled, In-Line 4, ShiftCam"
+      },
+      "performance": {
+        "top_speed": "299 km/h",
+        "zero_to_sixty": "3.0 sec",
+        "zero_to_hundred": "5.6 sec"
+      },
+      "fuel_system": {
+        "type": "Electronic Injection",
+        "tank_capacity": "16.5 L",
+        "mileage": "15.6 kmpl"
+      },
+      "transmission": {
+        "gears": 6,
+        "drive_type": "Chain",
+        "quick_shifter": true,
+        "slipper_clutch": true
+      },
+      "suspension": {
+        "front_type": "45mm USD Fork",
+        "rear_type": "WSB Monoshock"
+      },
+      "brakes": {
+        "front_disc_size": "320mm",
+        "abs_type": "BMW Motorrad Race ABS Pro"
+      },
+      "tyres_wheels": {
+        "front_tyre": "120/70-ZR17",
+        "rear_tyre": "190/55-ZR17",
+        "wheel_type": "Cast Aluminium"
+      },
+      "dimensions": {
+        "kerb_weight": "197 kg",
+        "seat_height": "824 mm",
+        "ground_clearance": "140 mm"
+      },
+      "chassis": {
+        "frame_type": "Aluminium Composite Bridge"
+      },
+      "electronics": {
+        "traction_control": true,
+        "riding_modes": "Rain, Road, Dynamic, Race"
+      },
+      "lighting_cluster": {
+        "headlamp_type": "LED",
+        "display_type": "6.5-inch TFT"
+      },
+      "comfort_safety": {
+        "seat_type": "Split Seat",
+        "hazard_lights": true
+      },
+      "ownership": {
+        "service_interval": "10,000 km",
+        "warranty": "3 years"
+      }
+    }
+  },
+  {
+    "make": "Ducati",
+    "model": "Panigale V4",
+    "style": "SPORT",
+    "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Ducati_Panigale_V4_-_Tuning_World_Bodensee_2018%2C_Friedrichshafen_%28OW1A0484%29.jpg/3840px-Ducati_Panigale_V4_-_Tuning_World_Bodensee_2018%2C_Friedrichshafen_%28OW1A0484%29.jpg",
+    "tagLine": "The Ultimate SPORT Machine",
+    "basePrice": 2770000,
+    "specs2024": {
+      "engine": {
+        "capacity_cc": 1103,
+        "cylinders": 4,
+        "max_power": "212.5 bhp @ 13000 rpm",
+        "max_torque": "123.6 Nm @ 9500 rpm",
+        "type": "Liquid Cooled, Desmosedici Stradale 90° V4"
+      },
+      "performance": {
+        "top_speed": "299 km/h",
+        "zero_to_sixty": "2.8 sec",
+        "zero_to_hundred": "5.3 sec"
+      },
+      "fuel_system": {
+        "type": "Electronic Fuel Injection",
+        "tank_capacity": "17 L",
+        "mileage": "13 kmpl"
+      },
+      "transmission": {
+        "gears": 6,
+        "drive_type": "Chain",
+        "quick_shifter": true,
+        "slipper_clutch": true
+      },
+      "suspension": {
+        "front_type": "43mm Showa BPF",
+        "rear_type": "Sachs Monoshock"
+      },
+      "brakes": {
+        "front_disc_size": "330mm",
+        "abs_type": "Cornering ABS EVO"
+      },
+      "tyres_wheels": {
+        "front_tyre": "120/70-ZR17",
+        "rear_tyre": "200/60-ZR17",
+        "wheel_type": "Alloy"
+      },
+      "dimensions": {
+        "kerb_weight": "198.5 kg",
+        "seat_height": "850 mm",
+        "ground_clearance": "125 mm"
+      },
+      "chassis": {
+        "frame_type": "Aluminium Alloy Front Frame"
+      },
+      "electronics": {
+        "traction_control": true,
+        "riding_modes": "Race A, Race B, Sport, Street"
+      },
+      "lighting_cluster": {
+        "headlamp_type": "LED",
+        "display_type": "5-inch TFT"
+      },
+      "comfort_safety": {
+        "seat_type": "Split Seat",
+        "hazard_lights": true
+      },
+      "ownership": {
+        "service_interval": "12,000 km",
+        "warranty": "2 years"
+      }
+    }
+  },
+  {
+    "make": "Honda",
+    "model": "CRF1100L Africa Twin",
+    "style": "ADVENTURE",
+    "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/68/Honda_Africatwin.jpg",
+    "tagLine": "The Ultimate ADVENTURE Machine",
+    "basePrice": 1600000,
+    "specs2024": {
+      "engine": {
+        "capacity_cc": 1084,
+        "cylinders": 2,
+        "max_power": "97.89 bhp @ 7500 rpm",
+        "max_torque": "103 Nm @ 6000 rpm",
+        "type": "Liquid Cooled, Parallel Twin"
+      },
+      "performance": {
+        "top_speed": "210 km/h",
+        "zero_to_sixty": "4.1 sec",
+        "zero_to_hundred": "11.2 sec"
+      },
+      "fuel_system": {
+        "type": "PGM-FI",
+        "tank_capacity": "24.8 L (Adventure Sports)",
+        "mileage": "20 kmpl"
+      },
+      "transmission": {
+        "gears": 6,
+        "drive_type": "Chain",
+        "quick_shifter": false,
+        "slipper_clutch": true
+      },
+      "suspension": {
+        "front_type": "45mm Showa USD",
+        "rear_type": "Showa Monoshock"
+      },
+      "brakes": {
+        "front_disc_size": "310mm",
+        "abs_type": "Dual-Channel ABS (Switchable)"
+      },
+      "tyres_wheels": {
+        "front_tyre": "90/90-21",
+        "rear_tyre": "150/70-18",
+        "wheel_type": "Spoke (Tubeless)"
+      },
+      "dimensions": {
+        "kerb_weight": "239 kg",
+        "seat_height": "810/830 mm",
+        "ground_clearance": "210 mm"
+      },
+      "chassis": {
+        "frame_type": "Semi-Double Cradle Steel"
+      },
+      "electronics": {
+        "traction_control": true,
+        "riding_modes": "Tour, Urban, Gravel, Off-Road"
+      },
+      "lighting_cluster": {
+        "headlamp_type": "LED with DRL",
+        "display_type": "6.5-inch TFT Touchscreen with Apple CarPlay"
+      },
+      "comfort_safety": {
+        "seat_type": "Split Seat",
+        "hazard_lights": true
+      },
+      "ownership": {
+        "service_interval": "12,000 km",
+        "warranty": "2 years"
+      }
+    }
+  },
+  {
+    "make": "Yamaha",
+    "model": "FZ-S FI V4",
+    "style": "NAKED",
+    "heroImageUrl": "https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=800&q=80",
+    "tagLine": "The Ultimate NAKED Machine",
+    "basePrice": 129000,
+    "specs2024": {
+      "engine": {
+        "capacity_cc": 149,
+        "cylinders": 1,
+        "max_power": "12.4 bhp @ 7250 rpm",
+        "max_torque": "13.3 Nm @ 5500 rpm",
+        "type": "Air Cooled, 2-Valve"
+      },
+      "performance": {
+        "top_speed": "115 km/h",
+        "zero_to_sixty": "5.5 sec",
+        "zero_to_hundred": "16.0 sec"
+      },
+      "fuel_system": {
+        "type": "Fuel Injection",
+        "tank_capacity": "13 L",
+        "mileage": "45 kmpl"
+      },
+      "transmission": {
+        "gears": 5,
+        "drive_type": "Chain",
+        "quick_shifter": false,
+        "slipper_clutch": false
+      },
+      "suspension": {
+        "front_type": "Telescopic Fork",
+        "rear_type": "Monoshock"
+      },
+      "brakes": {
+        "front_disc_size": "282mm",
+        "abs_type": "Single-Channel ABS"
+      },
+      "tyres_wheels": {
+        "front_tyre": "100/80-17",
+        "rear_tyre": "140/60-R17",
+        "wheel_type": "Alloy"
+      },
+      "dimensions": {
+        "kerb_weight": "136 kg",
+        "seat_height": "790 mm",
+        "ground_clearance": "165 mm"
+      },
+      "chassis": {
+        "frame_type": "Diamond"
+      },
+      "electronics": {
+        "traction_control": true,
+        "riding_modes": "N/A"
+      },
+      "lighting_cluster": {
+        "headlamp_type": "LED",
+        "display_type": "Digital LCD with Bluetooth"
+      },
+      "comfort_safety": {
+        "seat_type": "Single Piece",
+        "hazard_lights": false
+      },
+      "ownership": {
+        "service_interval": "3,000 km",
+        "warranty": "2 years / 30,000 km"
+      }
+    }
+  },
+  {
+    "make": "Hero",
+    "model": "Karizma XMR",
+    "style": "SPORT",
+    "heroImageUrl": "https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=800&q=80",
+    "tagLine": "The Ultimate SPORT Machine",
+    "basePrice": 180000,
+    "specs2024": {
+      "engine": {
+        "capacity_cc": 210,
+        "cylinders": 1,
+        "max_power": "25.15 bhp @ 9250 rpm",
+        "max_torque": "20.4 Nm @ 7250 rpm",
+        "type": "Liquid Cooled, 4-Valve, DOHC"
+      },
+      "performance": {
+        "top_speed": "140 km/h",
+        "zero_to_sixty": "3.8 sec",
+        "zero_to_hundred": "11.0 sec"
+      },
+      "fuel_system": {
+        "type": "Fuel Injection",
+        "tank_capacity": "11 L",
+        "mileage": "35 kmpl"
+      },
+      "transmission": {
+        "gears": 6,
+        "drive_type": "Chain",
+        "quick_shifter": false,
+        "slipper_clutch": true
+      },
+      "suspension": {
+        "front_type": "Telescopic Fork",
+        "rear_type": "Gas Charged Monoshock"
+      },
+      "brakes": {
+        "front_disc_size": "300mm",
+        "abs_type": "Dual-Channel ABS"
+      },
+      "tyres_wheels": {
+        "front_tyre": "100/80-17",
+        "rear_tyre": "140/70-17",
+        "wheel_type": "Alloy"
+      },
+      "dimensions": {
+        "kerb_weight": "163.5 kg",
+        "seat_height": "810 mm",
+        "ground_clearance": "160 mm"
+      },
+      "chassis": {
+        "frame_type": "Steel Trellis Frame"
+      },
+      "electronics": {
+        "traction_control": false,
+        "riding_modes": "N/A"
+      },
+      "lighting_cluster": {
+        "headlamp_type": "LED Projector",
+        "display_type": "Digital LCD with Turn-by-Turn Nav"
+      },
+      "comfort_safety": {
+        "seat_type": "Split Seat",
+        "hazard_lights": true
+      },
+      "ownership": {
+        "service_interval": "3,000 km",
+        "warranty": "5 years / 70,000 km"
+      }
+    }
+  },
+  {
+    "make": "TVS",
+    "model": "Ronin",
+    "style": "SCRAMBLER",
+    "heroImageUrl": "https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=800&q=80",
+    "tagLine": "The Ultimate SCRAMBLER Machine",
+    "basePrice": 149000,
+    "specs2024": {
+      "engine": {
+        "capacity_cc": 225.9,
+        "cylinders": 1,
+        "max_power": "20.4 bhp @ 7750 rpm",
+        "max_torque": "19.93 Nm @ 3750 rpm",
+        "type": "Oil Cooled, 4-Valve"
+      },
+      "performance": {
+        "top_speed": "120 km/h",
+        "zero_to_sixty": "4.5 sec",
+        "zero_to_hundred": "14.5 sec"
+      },
+      "fuel_system": {
+        "type": "Fuel Injection",
+        "tank_capacity": "14 L",
+        "mileage": "40 kmpl"
+      },
+      "transmission": {
+        "gears": 5,
+        "drive_type": "Chain",
+        "quick_shifter": false,
+        "slipper_clutch": true
+      },
+      "suspension": {
+        "front_type": "41mm USD Fork",
+        "rear_type": "Monoshock"
+      },
+      "brakes": {
+        "front_disc_size": "300mm",
+        "abs_type": "Dual-Channel ABS"
+      },
+      "tyres_wheels": {
+        "front_tyre": "110/70-17",
+        "rear_tyre": "130/70-17",
+        "wheel_type": "Alloy"
+      },
+      "dimensions": {
+        "kerb_weight": "160 kg",
+        "seat_height": "795 mm",
+        "ground_clearance": "181 mm"
+      },
+      "chassis": {
+        "frame_type": "Double Cradle Split Synchro Stiff Frame"
+      },
+      "electronics": {
+        "traction_control": false,
+        "riding_modes": "Urban, Rain"
+      },
+      "lighting_cluster": {
+        "headlamp_type": "LED",
+        "display_type": "Asymmetric Digital LCD"
+      },
+      "comfort_safety": {
+        "seat_type": "Single Piece",
+        "hazard_lights": true
+      },
+      "ownership": {
+        "service_interval": "5,000 km",
+        "warranty": "5 years / 60,000 km"
+      }
+    }
+  },
+  {
+    "make": "Bajaj",
+    "model": "Avenger Cruise 220",
+    "style": "CRUISER",
+    "heroImageUrl": "https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=800&q=80",
+    "tagLine": "The Ultimate CRUISER Machine",
+    "basePrice": 143000,
+    "specs2024": {
+      "engine": {
+        "capacity_cc": 220,
+        "cylinders": 1,
+        "max_power": "19.03 bhp @ 8500 rpm",
+        "max_torque": "17.55 Nm @ 7000 rpm",
+        "type": "Oil Cooled, 2-Valve, Twin Spark"
+      },
+      "performance": {
+        "top_speed": "120 km/h",
+        "zero_to_sixty": "4.8 sec",
+        "zero_to_hundred": "15.0 sec"
+      },
+      "fuel_system": {
+        "type": "Fuel Injection",
+        "tank_capacity": "13 L",
+        "mileage": "40 kmpl"
+      },
+      "transmission": {
+        "gears": 5,
+        "drive_type": "Chain",
+        "quick_shifter": false,
+        "slipper_clutch": false
+      },
+      "suspension": {
+        "front_type": "Telescopic with Anti-Friction Bush",
+        "rear_type": "Twin Shock Absorber"
+      },
+      "brakes": {
+        "front_disc_size": "280mm",
+        "abs_type": "Single-Channel ABS"
+      },
+      "tyres_wheels": {
+        "front_tyre": "90/90-17",
+        "rear_tyre": "130/90-15",
+        "wheel_type": "Spoke"
+      },
+      "dimensions": {
+        "kerb_weight": "163 kg",
+        "seat_height": "737 mm",
+        "ground_clearance": "169 mm"
+      },
+      "chassis": {
+        "frame_type": "Tubular Double Cradle"
+      },
+      "electronics": {
+        "traction_control": false,
+        "riding_modes": "N/A"
+      },
+      "lighting_cluster": {
+        "headlamp_type": "Halogen",
+        "display_type": "Analogue-Digital"
+      },
+      "comfort_safety": {
+        "seat_type": "Cruiser Seat",
+        "hazard_lights": false
+      },
+      "ownership": {
+        "service_interval": "5,000 km",
+        "warranty": "5 years / 75,000 km"
+      }
+    }
+  },
+  {
+    "make": "KTM",
+    "model": "250 Duke",
+    "style": "NAKED",
+    "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Ktm_duke_390.jpg",
+    "tagLine": "The Ultimate NAKED Machine",
+    "basePrice": 239000,
+    "specs2024": {
+      "engine": {
+        "capacity_cc": 249,
+        "cylinders": 1,
+        "max_power": "31 bhp @ 9250 rpm",
+        "max_torque": "25 Nm @ 7250 rpm",
+        "type": "Liquid Cooled, 4-Valve, DOHC"
+      },
+      "performance": {
+        "top_speed": "148 km/h",
+        "zero_to_sixty": "3.4 sec",
+        "zero_to_hundred": "8.5 sec"
+      },
+      "fuel_system": {
+        "type": "Fuel Injection",
+        "tank_capacity": "15 L",
+        "mileage": "32 kmpl"
+      },
+      "transmission": {
+        "gears": 6,
+        "drive_type": "Chain",
+        "quick_shifter": true,
+        "slipper_clutch": true
+      },
+      "suspension": {
+        "front_type": "43mm WP APEX USD Fork",
+        "rear_type": "WP APEX Monoshock"
+      },
+      "brakes": {
+        "front_disc_size": "320mm",
+        "abs_type": "Dual-Channel ABS (Supermoto Mode)"
+      },
+      "tyres_wheels": {
+        "front_tyre": "110/70-17",
+        "rear_tyre": "150/60-17",
+        "wheel_type": "Alloy"
+      },
+      "dimensions": {
+        "kerb_weight": "162.5 kg",
+        "seat_height": "800 mm",
+        "ground_clearance": "176 mm"
+      },
+      "chassis": {
+        "frame_type": "Steel Trellis Frame with Die-Cast Subframe"
+      },
+      "electronics": {
+        "traction_control": false,
+        "riding_modes": "N/A"
+      },
+      "lighting_cluster": {
+        "headlamp_type": "LED",
+        "display_type": "5-inch LCD"
+      },
+      "comfort_safety": {
+        "seat_type": "Split Seat",
+        "hazard_lights": true
+      },
+      "ownership": {
+        "service_interval": "7,500 km",
+        "warranty": "2 years / 30,000 km"
+      }
+    }
+  },
+  {
+    "make": "BMW",
+    "model": "G310R",
+    "style": "NAKED",
+    "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/64/BMW_G_310_R_-_Akrapovi%C4%8D.jpg",
+    "tagLine": "The Ultimate NAKED Machine",
+    "basePrice": 290000,
+    "specs2024": {
+      "engine": {
+        "capacity_cc": 313,
+        "cylinders": 1,
+        "max_power": "33.5 bhp @ 9250 rpm",
+        "max_torque": "28 Nm @ 7500 rpm",
+        "type": "Liquid Cooled, 4-Valve, Reverse Inclined"
+      },
+      "performance": {
+        "top_speed": "143 km/h",
+        "zero_to_sixty": "3.4 sec",
+        "zero_to_hundred": "7.5 sec"
+      },
+      "fuel_system": {
+        "type": "Ride-by-Wire Fuel Injection",
+        "tank_capacity": "11 L",
+        "mileage": "30 kmpl"
+      },
+      "transmission": {
+        "gears": 6,
+        "drive_type": "Chain",
+        "quick_shifter": false,
+        "slipper_clutch": true
+      },
+      "suspension": {
+        "front_type": "41mm USD Fork",
+        "rear_type": "Monoshock"
+      },
+      "brakes": {
+        "front_disc_size": "300mm",
+        "abs_type": "Dual-Channel ABS"
+      },
+      "tyres_wheels": {
+        "front_tyre": "110/70-R17",
+        "rear_tyre": "150/60-R17",
+        "wheel_type": "Alloy"
+      },
+      "dimensions": {
+        "kerb_weight": "164 kg",
+        "seat_height": "785 mm",
+        "ground_clearance": "165 mm"
+      },
+      "chassis": {
+        "frame_type": "Tubular Space Frame"
+      },
+      "electronics": {
+        "traction_control": false,
+        "riding_modes": "N/A"
+      },
+      "lighting_cluster": {
+        "headlamp_type": "LED",
+        "display_type": "Digital LCD"
+      },
+      "comfort_safety": {
+        "seat_type": "Single Piece",
+        "hazard_lights": false
+      },
+      "ownership": {
+        "service_interval": "10,000 km",
+        "warranty": "3 years / Unlimited km"
+      }
+    }
+  },
+  {
+    "make": "BMW",
+    "model": "G310GS",
+    "style": "ADVENTURE",
+    "heroImageUrl": "https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=800&q=80",
+    "tagLine": "The Ultimate ADVENTURE Machine",
+    "basePrice": 330000,
+    "specs2024": {
+      "engine": {
+        "capacity_cc": 313,
+        "cylinders": 1,
+        "max_power": "33.5 bhp @ 9250 rpm",
+        "max_torque": "28 Nm @ 7500 rpm",
+        "type": "Liquid Cooled, 4-Valve, Reverse Inclined"
+      },
+      "performance": {
+        "top_speed": "143 km/h",
+        "zero_to_sixty": "3.5 sec",
+        "zero_to_hundred": "7.9 sec"
+      },
+      "fuel_system": {
+        "type": "Ride-by-Wire Fuel Injection",
+        "tank_capacity": "11 L",
+        "mileage": "29 kmpl"
+      },
+      "transmission": {
+        "gears": 6,
+        "drive_type": "Chain",
+        "quick_shifter": false,
+        "slipper_clutch": true
+      },
+      "suspension": {
+        "front_type": "41mm USD Fork (180mm travel)",
+        "rear_type": "Monoshock (180mm travel)"
+      },
+      "brakes": {
+        "front_disc_size": "300mm",
+        "abs_type": "Dual-Channel ABS"
+      },
+      "tyres_wheels": {
+        "front_tyre": "110/80-R19",
+        "rear_tyre": "150/70-R17",
+        "wheel_type": "Alloy"
+      },
+      "dimensions": {
+        "kerb_weight": "175 kg",
+        "seat_height": "835 mm",
+        "ground_clearance": "220 mm"
+      },
+      "chassis": {
+        "frame_type": "Tubular Space Frame"
+      },
+      "electronics": {
+        "traction_control": false,
+        "riding_modes": "N/A"
+      },
+      "lighting_cluster": {
+        "headlamp_type": "LED",
+        "display_type": "Digital LCD"
+      },
+      "comfort_safety": {
+        "seat_type": "Single Piece",
+        "hazard_lights": false
+      },
+      "ownership": {
+        "service_interval": "10,000 km",
+        "warranty": "3 years / Unlimited km"
+      }
+    }
+  },
+  {
+    "make": "Honda",
+    "model": "CB300R",
+    "style": "NAKED",
+    "heroImageUrl": "https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=800&q=80",
+    "tagLine": "The Ultimate NAKED Machine",
+    "basePrice": 240000,
+    "specs2024": {
+      "engine": {
+        "capacity_cc": 286,
+        "cylinders": 1,
+        "max_power": "30.7 bhp @ 9000 rpm",
+        "max_torque": "27.5 Nm @ 7500 rpm",
+        "type": "Liquid Cooled, 4-Valve"
+      },
+      "performance": {
+        "top_speed": "150 km/h",
+        "zero_to_sixty": "3.1 sec",
+        "zero_to_hundred": "7.3 sec"
+      },
+      "fuel_system": {
+        "type": "Fuel Injection",
+        "tank_capacity": "9.7 L",
+        "mileage": "30 kmpl"
+      },
+      "transmission": {
+        "gears": 6,
+        "drive_type": "Chain",
+        "quick_shifter": false,
+        "slipper_clutch": true
+      },
+      "suspension": {
+        "front_type": "41mm Showa SFF-BP USD",
+        "rear_type": "Monoshock"
+      },
+      "brakes": {
+        "front_disc_size": "296mm",
+        "abs_type": "IMU-based Dual-Channel ABS"
+      },
+      "tyres_wheels": {
+        "front_tyre": "110/70-R17",
+        "rear_tyre": "150/60-R17",
+        "wheel_type": "Alloy"
+      },
+      "dimensions": {
+        "kerb_weight": "146 kg",
+        "seat_height": "801 mm",
+        "ground_clearance": "157 mm"
+      },
+      "chassis": {
+        "frame_type": "Inner Pivot Type Diamond Frame"
+      },
+      "electronics": {
+        "traction_control": false,
+        "riding_modes": "N/A"
+      },
+      "lighting_cluster": {
+        "headlamp_type": "LED",
+        "display_type": "Digital LCD"
+      },
+      "comfort_safety": {
+        "seat_type": "Split Seat",
+        "hazard_lights": true
+      },
+      "ownership": {
+        "service_interval": "6,000 km",
+        "warranty": "3 years / 42,000 km"
+      }
+    }
+  },
+  {
+    "make": "Royal Enfield",
+    "model": "Continental GT 650",
+    "style": "CAFE_RACER",
+    "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Royal_Enfield_650_02.jpeg",
+    "tagLine": "The Ultimate CAFE_RACER Machine",
+    "basePrice": 319000,
+    "specs2024": {
+      "engine": {
+        "capacity_cc": 648,
+        "cylinders": 2,
+        "max_power": "47 bhp @ 7150 rpm",
+        "max_torque": "52.3 Nm @ 5150 rpm",
+        "type": "Air-Oil Cooled, 4-Valve, Parallel Twin"
+      },
+      "performance": {
+        "top_speed": "165 km/h",
+        "zero_to_sixty": "2.8 sec",
+        "zero_to_hundred": "6.2 sec"
+      },
+      "fuel_system": {
+        "type": "Fuel Injection",
+        "tank_capacity": "12.5 L",
+        "mileage": "25 kmpl"
+      },
+      "transmission": {
+        "gears": 6,
+        "drive_type": "Chain",
+        "quick_shifter": false,
+        "slipper_clutch": true
+      },
+      "suspension": {
+        "front_type": "41mm Telescopic Fork",
+        "rear_type": "Twin Gas Charged Shock"
+      },
+      "brakes": {
+        "front_disc_size": "320mm",
+        "abs_type": "Dual-Channel ABS"
+      },
+      "tyres_wheels": {
+        "front_tyre": "100/90-18",
+        "rear_tyre": "130/70-18",
+        "wheel_type": "Spoke/Alloy"
+      },
+      "dimensions": {
+        "kerb_weight": "211 kg",
+        "seat_height": "804 mm",
+        "ground_clearance": "174 mm"
+      },
+      "chassis": {
+        "frame_type": "Tubular Double Cradle"
+      },
+      "electronics": {
+        "traction_control": false,
+        "riding_modes": "N/A"
+      },
+      "lighting_cluster": {
+        "headlamp_type": "LED",
+        "display_type": "Analogue-Digital"
+      },
+      "comfort_safety": {
+        "seat_type": "Single Piece Cafe",
+        "hazard_lights": true
+      },
+      "ownership": {
+        "service_interval": "10,000 km",
+        "warranty": "3 years / 30,000 km"
+      }
+    }
+  },
+  {
+    "make": "Royal Enfield",
+    "model": "Super Meteor 650",
+    "style": "CRUISER",
+    "heroImageUrl": "https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=800&q=80",
+    "tagLine": "The Ultimate CRUISER Machine",
+    "basePrice": 363000,
+    "specs2024": {
+      "engine": {
+        "capacity_cc": 648,
+        "cylinders": 2,
+        "max_power": "46.3 bhp @ 7250 rpm",
+        "max_torque": "52.3 Nm @ 5650 rpm",
+        "type": "Air-Oil Cooled, 4-Valve, Parallel Twin"
+      },
+      "performance": {
+        "top_speed": "160 km/h",
+        "zero_to_sixty": "2.9 sec",
+        "zero_to_hundred": "6.5 sec"
+      },
+      "fuel_system": {
+        "type": "Fuel Injection",
+        "tank_capacity": "15.7 L",
+        "mileage": "24 kmpl"
+      },
+      "transmission": {
+        "gears": 6,
+        "drive_type": "Chain",
+        "quick_shifter": false,
+        "slipper_clutch": true
+      },
+      "suspension": {
+        "front_type": "43mm Showa USD Fork",
+        "rear_type": "Twin Shocks"
+      },
+      "brakes": {
+        "front_disc_size": "320mm",
+        "abs_type": "Dual-Channel ABS"
+      },
+      "tyres_wheels": {
+        "front_tyre": "100/90-19",
+        "rear_tyre": "150/80-16",
+        "wheel_type": "Alloy"
+      },
+      "dimensions": {
+        "kerb_weight": "241 kg",
+        "seat_height": "740 mm",
+        "ground_clearance": "135 mm"
+      },
+      "chassis": {
+        "frame_type": "Tubular Steel Spine Frame"
+      },
+      "electronics": {
+        "traction_control": false,
+        "riding_modes": "N/A"
+      },
+      "lighting_cluster": {
+        "headlamp_type": "LED",
+        "display_type": "Analogue-Digital with Tripper"
+      },
+      "comfort_safety": {
+        "seat_type": "Split Seat",
+        "hazard_lights": true
+      },
+      "ownership": {
+        "service_interval": "10,000 km",
+        "warranty": "3 years / 30,000 km"
+      }
+    }
+  }
+]
