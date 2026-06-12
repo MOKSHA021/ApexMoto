@@ -4,6 +4,7 @@ import com.apexmoto.dto.MotorcycleResponse;
 import com.apexmoto.dto.PriceHistoryResponse;
 import com.apexmoto.dto.SpecSnapshotResponse;
 import com.apexmoto.entity.Motorcycle;
+import com.apexmoto.entity.MotorcycleSection;
 import com.apexmoto.entity.MotorcycleStyle;
 import com.apexmoto.entity.PriceHistory;
 import com.apexmoto.entity.TechnicalSpecSnapshot;
@@ -72,6 +73,21 @@ public class MotorcycleService {
     }
 
     /**
+     * Filter motorcycles by section.
+     */
+    @Cacheable(value = "motorcycles:list", key = "#section")
+    public List<MotorcycleResponse> listBySection(MotorcycleSection section, UUID currentUserId) {
+        List<Motorcycle> bikes = motorcycleRepo.findBySection(section);
+        Set<UUID> likedIds = currentUserId != null
+                ? new HashSet<>(garageItemRepo.findMotorcycleIdsByUserId(currentUserId))
+                : Collections.emptySet();
+
+        return bikes.stream()
+                .map(bike -> toMotorcycleResponse(bike, likedIds))
+                .collect(Collectors.toList());
+    }
+
+    /**
      * Search motorcycles by make or model text.
      */
     public List<MotorcycleResponse> searchMotorcycles(String query, UUID currentUserId) {
@@ -91,6 +107,37 @@ public class MotorcycleService {
     @Cacheable(value = "motorcycles:list", key = "'makes'")
     public List<String> getDistinctMakes() {
         return motorcycleRepo.findDistinctActiveMakes();
+    }
+
+    /**
+     * Get dashboard statistics.
+     */
+    @Cacheable(value = "motorcycles:stats", key = "'dashboard'")
+    public Map<String, Object> getDashboardStats() {
+        long totalMotorcycles = motorcycleRepo.countActiveMotorcycles();
+        List<Motorcycle> allBikes = motorcycleRepo.findByIsActiveTrue();
+        
+        Map<String, Long> sectionCounts = new HashMap<>();
+        for (MotorcycleSection section : MotorcycleSection.values()) {
+            sectionCounts.put(section.name(), allBikes.stream()
+                    .filter(b -> b.getSection() == section)
+                    .count());
+        }
+
+        Map<String, Long> styleCounts = new HashMap<>();
+        for (MotorcycleStyle style : MotorcycleStyle.values()) {
+            styleCounts.put(style.name(), allBikes.stream()
+                    .filter(b -> b.getStyle() == style)
+                    .count());
+        }
+
+        Map<String, Object> stats = new HashMap<>();
+        stats.put("totalMotorcycles", totalMotorcycles);
+        stats.put("sectionCounts", sectionCounts);
+        stats.put("styleCounts", styleCounts);
+        stats.put("makes", motorcycleRepo.findDistinctActiveMakes());
+        
+        return stats;
     }
 
     // ========================================================================
@@ -286,11 +333,19 @@ public class MotorcycleService {
 
         long likeCount = garageItemRepo.countLikesByMotorcycleId(bike.getId());
 
+        java.util.Map<String, Object> specs = null;
+        try {
+            specs = specRepo.findLatestByMotorcycleId(bike.getId())
+                    .map(com.apexmoto.entity.TechnicalSpecSnapshot::getSpecData)
+                    .orElse(null);
+        } catch (Exception e) {}
+
         return MotorcycleResponse.builder()
                 .id(bike.getId())
                 .make(bike.getMake())
                 .model(bike.getModel())
                 .style(bike.getStyle())
+                .section(bike.getSection())
                 .heroImageUrl(bike.getHeroImageUrl())
                 .tagLine(bike.getTagLine())
                 .isActive(bike.getIsActive())
@@ -301,6 +356,7 @@ public class MotorcycleService {
                 .likedByCurrentUser(likedIds.contains(bike.getId()))
                 .createdAt(bike.getCreatedAt() != null ? bike.getCreatedAt().toString() : null)
                 .updatedAt(bike.getUpdatedAt() != null ? bike.getUpdatedAt().toString() : null)
+                .specs(specs)
                 .build();
     }
 

@@ -4,58 +4,75 @@ import React, { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
 import { apiClient } from "@/lib/api";
 import { 
-  Cpu, 
   Database, 
-  DollarSign, 
   Info, 
   Layers, 
-  Zap 
+  Zap,
+  TrendingUp,
+  Bike
 } from "lucide-react";
+
+interface DashboardStats {
+  totalMotorcycles: number;
+  sectionCounts: Record<string, number>;
+  styleCounts: Record<string, number>;
+  makes: string[];
+}
 
 interface Motorcycle {
   id: string;
   make: string;
   model: string;
   style: string;
+  section: string;
   heroImageUrl: string;
   tagLine: string;
-  latestPrice: number;
+  latestExShowroomPrice: number;
 }
-
-// Fallback seed data in case backend is offline
-const seededMotorcycles: Motorcycle[] = [
-  { id: "1", make: "Royal Enfield", model: "Himalayan 450", style: "ADVENTURE", heroImageUrl: "", tagLine: "Built for All Roads. Built for No Roads.", latestPrice: 285000 },
-  { id: "2", make: "KTM", model: "Duke 390", style: "NAKED", heroImageUrl: "", tagLine: "Ready to Race", latestPrice: 311000 },
-  { id: "3", make: "Triumph", model: "Scrambler 400X", style: "SCRAMBLER", heroImageUrl: "", tagLine: "Born to Explore", latestPrice: 281000 },
-  { id: "4", make: "Harley-Davidson", model: "X440", style: "CRUISER", heroImageUrl: "", tagLine: "Freedom Machine", latestPrice: 239000 },
-  { id: "5", make: "Triumph", model: "Speed T4", style: "NAKED", heroImageUrl: "", tagLine: "Pure Street Performance", latestPrice: 239000 },
-  { id: "6", make: "KTM", model: "Duke 250", style: "NAKED", heroImageUrl: "", tagLine: "The Corner Rocket", latestPrice: 237000 },
-  { id: "7", make: "Honda", model: "Hness CB350", style: "CLASSIC", heroImageUrl: "", tagLine: "Crafted by Heritage", latestPrice: 212000 },
-  { id: "8", make: "Royal Enfield", model: "Classic 350", style: "CLASSIC", heroImageUrl: "", tagLine: "Timeless. Reborn.", latestPrice: 199500 },
-  { id: "9", make: "Royal Enfield", model: "Hunter 350", style: "NAKED", heroImageUrl: "", tagLine: "The Everyday Rebel", latestPrice: 149000 },
-  { id: "10", make: "Yamaha", model: "XSR 155", style: "CAFE_RACER", heroImageUrl: "", tagLine: "Faster Sons Heritage", latestPrice: 150000 },
-];
 
 export default function Dashboard() {
   const { data: session } = useSession();
-  const [bikes, setBikes] = useState<Motorcycle[]>(seededMotorcycles);
+  const [stats, setStats] = useState<DashboardStats | null>(null);
+  const [bikes, setBikes] = useState<Motorcycle[]>([]);
   const [isLive, setIsLive] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    async function fetchMotorcycles() {
+    async function fetchDashboardData() {
       try {
-        const response = await apiClient.get("/api/v1/motorcycles");
-        if (response.data && response.data.length > 0) {
-          setBikes(response.data);
+        const [statsRes, bikesRes] = await Promise.all([
+          apiClient.get("/api/v1/motorcycles/dashboard/stats"),
+          apiClient.get("/api/v1/motorcycles")
+        ]);
+        
+        if (statsRes.data) {
+          setStats(statsRes.data);
+        }
+        
+        if (bikesRes.data && bikesRes.data.length > 0) {
+          setBikes(bikesRes.data.slice(0, 10)); // Show first 10 bikes
           setIsLive(true);
         }
       } catch (error) {
-        console.log("Backend offline or error fetching. Rendering seed fallback data.", error);
+        console.log("Backend offline or error fetching. Rendering empty state.", error);
         setIsLive(false);
+      } finally {
+        setLoading(false);
       }
     }
-    fetchMotorcycles();
+    fetchDashboardData();
   }, []);
+
+  if (loading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-zinc-950 text-zinc-400">
+        <div className="text-center">
+          <div className="animate-spin h-8 w-8 border-2 border-red-500 border-t-transparent rounded-full mx-auto mb-4"></div>
+          <p>Loading dashboard...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-8 animate-fadeIn">
@@ -81,49 +98,62 @@ export default function Dashboard() {
         {/* Metric 1 */}
         <div className="rounded-xl border border-zinc-800 bg-zinc-900/20 p-5 hover:border-zinc-700 transition-colors">
           <div className="flex items-center justify-between text-zinc-500 text-xs font-bold uppercase tracking-wider">
-            <span>Roster Size</span>
-            <Layers className="h-4 w-4 text-red-500" />
+            <span>Total Motorcycles</span>
+            <Bike className="h-4 w-4 text-red-500" />
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-3xl font-extrabold text-white tracking-tight">{bikes.length}</span>
-            <span className="text-xs text-zinc-500">models tracked</span>
+            <span className="text-3xl font-extrabold text-white tracking-tight">{stats?.totalMotorcycles || 0}</span>
+            <span className="text-xs text-zinc-500">in database</span>
           </div>
         </div>
 
         {/* Metric 2 */}
         <div className="rounded-xl border border-zinc-800 bg-zinc-900/20 p-5 hover:border-zinc-700 transition-colors">
           <div className="flex items-center justify-between text-zinc-500 text-xs font-bold uppercase tracking-wider">
-            <span>Price Gate</span>
-            <DollarSign className="h-4 w-4 text-red-500" />
+            <span>Retro Classics</span>
+            <TrendingUp className="h-4 w-4 text-red-500" />
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-3xl font-extrabold text-white tracking-tight">≥ ₹1.25L</span>
-            <span className="text-xs text-emerald-500 font-semibold">Verified Filter</span>
+            <span className="text-3xl font-extrabold text-white tracking-tight">{stats?.sectionCounts?.RETRO || 0}</span>
+            <span className="text-xs text-zinc-500">retro models</span>
           </div>
         </div>
 
         {/* Metric 3 */}
         <div className="rounded-xl border border-zinc-800 bg-zinc-900/20 p-5 hover:border-zinc-700 transition-colors">
           <div className="flex items-center justify-between text-zinc-500 text-xs font-bold uppercase tracking-wider">
-            <span>Telemetry Depth</span>
-            <Cpu className="h-4 w-4 text-red-500" />
+            <span>Modern Bikes</span>
+            <Zap className="h-4 w-4 text-red-500" />
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-3xl font-extrabold text-white tracking-tight">70+</span>
-            <span className="text-xs text-zinc-500">spec properties</span>
+            <span className="text-3xl font-extrabold text-white tracking-tight">{stats?.sectionCounts?.MODERN || 0}</span>
+            <span className="text-xs text-zinc-500">modern models</span>
           </div>
         </div>
 
         {/* Metric 4 */}
         <div className="rounded-xl border border-zinc-800 bg-zinc-900/20 p-5 hover:border-zinc-700 transition-colors">
           <div className="flex items-center justify-between text-zinc-500 text-xs font-bold uppercase tracking-wider">
-            <span>Aggregator Status</span>
-            <Zap className="h-4 w-4 text-red-500" />
+            <span>Brands</span>
+            <Layers className="h-4 w-4 text-red-500" />
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-3xl font-extrabold text-white tracking-tight">Active</span>
-            <span className="text-xs text-zinc-500">cron-scraping active</span>
+            <span className="text-3xl font-extrabold text-white tracking-tight">{stats?.makes?.length || 0}</span>
+            <span className="text-xs text-zinc-500">manufacturers</span>
           </div>
+        </div>
+      </div>
+
+      {/* Section Breakdown */}
+      <div className="rounded-2xl border border-zinc-900 bg-zinc-900/20 p-6">
+        <h2 className="text-lg font-bold text-white mb-4">Section Distribution</h2>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {stats?.sectionCounts && Object.entries(stats.sectionCounts).map(([section, count]) => (
+            <div key={section} className="rounded-lg border border-zinc-800 bg-zinc-900/30 p-4 text-center">
+              <div className="text-2xl font-bold text-red-500">{count}</div>
+              <div className="text-xs text-zinc-500 uppercase tracking-wider">{section.toLowerCase()}</div>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -133,10 +163,10 @@ export default function Dashboard() {
         <div className="lg:col-span-2 rounded-2xl border border-zinc-900 bg-zinc-900/20 p-6">
           <div className="flex items-center justify-between border-b border-zinc-800 pb-4 mb-4">
             <div>
-              <h2 className="text-lg font-bold text-white">Core Motorcycle Roster</h2>
-              <p className="text-xs text-zinc-500 mt-0.5">High ex-showroom spec machines on the platform</p>
+              <h2 className="text-lg font-bold text-white">Recent Motorcycles</h2>
+              <p className="text-xs text-zinc-500 mt-0.5">Latest additions to the platform</p>
             </div>
-            <span className="rounded-full bg-red-500/10 px-2.5 py-0.5 text-xs text-red-500 font-semibold border border-red-500/20">Class-A Roster</span>
+            <span className="rounded-full bg-red-500/10 px-2.5 py-0.5 text-xs text-red-500 font-semibold border border-red-500/20">Live Feed</span>
           </div>
 
           <div className="overflow-x-auto">
@@ -144,6 +174,7 @@ export default function Dashboard() {
               <thead>
                 <tr className="border-b border-zinc-900 text-zinc-500 font-bold">
                   <th className="py-3 pr-4">Model</th>
+                  <th className="py-3 px-4">Section</th>
                   <th className="py-3 px-4">Style</th>
                   <th className="py-3 px-4 text-right">Base Price</th>
                 </tr>
@@ -155,13 +186,18 @@ export default function Dashboard() {
                       <div className="font-semibold text-zinc-200 group-hover:text-white transition-colors">{bike.make} {bike.model}</div>
                       <div className="text-xs text-zinc-500 font-mono mt-0.5">{bike.tagLine}</div>
                     </td>
-                    <td className="py-3.5 px-4 vertical-align-middle">
+                    <td className="py-3.5 px-4">
+                      <span className="rounded border border-zinc-850 bg-zinc-900/80 px-2 py-0.5 text-[10px] font-bold text-zinc-400 tracking-wider">
+                        {bike.section}
+                      </span>
+                    </td>
+                    <td className="py-3.5 px-4">
                       <span className="rounded border border-zinc-850 bg-zinc-900/80 px-2 py-0.5 text-[10px] font-bold text-zinc-400 tracking-wider">
                         {bike.style}
                       </span>
                     </td>
                     <td className="py-3.5 px-4 text-right font-mono text-zinc-300 font-semibold">
-                      {bike.latestPrice ? `₹${bike.latestPrice.toLocaleString("en-IN")}` : "N/A"}
+                      {bike.latestExShowroomPrice ? `₹${bike.latestExShowroomPrice.toLocaleString("en-IN")}` : "N/A"}
                     </td>
                   </tr>
                 ))}

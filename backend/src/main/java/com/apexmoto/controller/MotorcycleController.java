@@ -3,6 +3,7 @@ package com.apexmoto.controller;
 import com.apexmoto.dto.MotorcycleResponse;
 import com.apexmoto.dto.PriceHistoryResponse;
 import com.apexmoto.dto.SpecSnapshotResponse;
+import com.apexmoto.entity.MotorcycleSection;
 import com.apexmoto.entity.MotorcycleStyle;
 import com.apexmoto.security.CustomUserDetailsService;
 import com.apexmoto.service.MotorcycleService;
@@ -47,12 +48,15 @@ public class MotorcycleController {
     @GetMapping
     public ResponseEntity<List<MotorcycleResponse>> listMotorcycles(
             @RequestParam(required = false) MotorcycleStyle style,
+            @RequestParam(required = false) MotorcycleSection section,
             Authentication auth) {
         UUID userId = extractUserId(auth);
 
         List<MotorcycleResponse> bikes;
         if (style != null) {
             bikes = motorcycleService.listByStyle(style, userId);
+        } else if (section != null) {
+            bikes = motorcycleService.listBySection(section, userId);
         } else {
             bikes = motorcycleService.listAllMotorcycles(userId);
         }
@@ -71,6 +75,11 @@ public class MotorcycleController {
     @GetMapping("/makes")
     public ResponseEntity<List<String>> getDistinctMakes() {
         return ResponseEntity.ok(motorcycleService.getDistinctMakes());
+    }
+
+    @GetMapping("/dashboard/stats")
+    public ResponseEntity<Map<String, Object>> getDashboardStats() {
+        return ResponseEntity.ok(motorcycleService.getDashboardStats());
     }
 
     // ========================================================================

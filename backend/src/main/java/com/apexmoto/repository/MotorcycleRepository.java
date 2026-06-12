@@ -1,6 +1,7 @@
 package com.apexmoto.repository;
 
 import com.apexmoto.entity.Motorcycle;
+import com.apexmoto.entity.MotorcycleSection;
 import com.apexmoto.entity.MotorcycleStyle;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -18,6 +19,8 @@ public interface MotorcycleRepository extends JpaRepository<Motorcycle, UUID> {
 
     List<Motorcycle> findByStyle(MotorcycleStyle style);
 
+    List<Motorcycle> findBySection(MotorcycleSection section);
+
     List<Motorcycle> findByMakeIgnoreCase(String make);
 
     Optional<Motorcycle> findByMakeIgnoreCaseAndModelIgnoreCase(String make, String model);
@@ -29,4 +32,7 @@ public interface MotorcycleRepository extends JpaRepository<Motorcycle, UUID> {
            "(LOWER(m.make) LIKE LOWER(CONCAT('%', :query, '%')) OR " +
            "LOWER(m.model) LIKE LOWER(CONCAT('%', :query, '%')))")
     List<Motorcycle> searchByMakeOrModel(@Param("query") String query);
+
+    @Query("SELECT COUNT(m) FROM Motorcycle m WHERE m.isActive = true")
+    long countActiveMotorcycles();
 }

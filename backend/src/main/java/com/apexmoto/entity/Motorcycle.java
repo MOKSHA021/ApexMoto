@@ -54,6 +54,11 @@ public class Motorcycle extends BaseEntity {
     @Column(name = "tag_line", length = 300)
     private String tagLine;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "section", nullable = false, length = 30)
+    @Builder.Default
+    private MotorcycleSection section = MotorcycleSection.MODERN;
+
     @OneToMany(mappedBy = "motorcycle", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("recordedTimestamp DESC")
     @Builder.Default

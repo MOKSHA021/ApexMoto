@@ -13,5 +13,6 @@ public enum MotorcycleStyle {
     SCRAMBLER,
     CAFE_RACER,
     TOURING,
-    DUAL_SPORT
+    DUAL_SPORT,
+    SPORT_TOURER
 }

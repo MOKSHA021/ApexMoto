@@ -2,197 +2,234 @@
 
 import Link from "next/link";
 import { useSession } from "next-auth/react";
-import { ArrowRight, Flame, Heart, LineChart, ShieldCheck } from "lucide-react";
+import { ArrowRight, Flame, Heart, LineChart, Menu, X } from "lucide-react";
+import PremiumHero from "@/components/PremiumHero";
+import { useState } from "react";
 
 export default function Home() {
   const { data: session } = useSession();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <div className="relative min-h-screen bg-zinc-950 text-zinc-50 overflow-hidden">
-      {/* Background Gradients */}
-      <div className="absolute inset-0 z-0">
-        <div className="absolute -left-[10%] -top-[10%] h-[500px] w-[500px] rounded-full bg-red-950/20 blur-[120px]" />
-        <div className="absolute -right-[10%] -bottom-[10%] h-[500px] w-[500px] rounded-full bg-zinc-900/40 blur-[120px]" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#18181b_1px,transparent_1px),linear-gradient(to_bottom,#18181b_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-30" />
-      </div>
+    <div className="min-h-screen bg-[#050505] text-zinc-50">
+      {/* Premium Navbar */}
+      <header className="fixed top-0 left-0 right-0 z-50 glass-dark border-b border-white/5">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="flex h-20 items-center justify-between">
+            {/* Logo */}
+            <Link href="/" className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#FF5A1F] to-[#FF3D00] text-white font-bold text-lg shadow-glow">
+                A
+              </div>
+              <span className="font-bold tracking-wider text-white text-xl uppercase">ApexMoto</span>
+            </Link>
 
-      {/* Header / Navbar */}
-      <header className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="flex h-20 items-center justify-between border-b border-zinc-900">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-600 text-white font-bold">
-              A
-            </div>
-            <span className="font-bold tracking-wider text-zinc-50 font-sans text-md uppercase">ApexMoto</span>
-          </div>
-
-          <div className="flex items-center gap-4">
-            {session ? (
-              <Link
-                href="/dashboard"
-                className="group flex items-center gap-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 hover:text-zinc-50 px-4 py-1.5 text-sm font-semibold transition-colors"
-              >
-                Go to Dashboard
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            {/* Desktop Navigation */}
+            <nav className="hidden md:flex items-center gap-8">
+              <Link href="/motorcycles" className="text-sm font-semibold text-zinc-300 hover:text-white transition-colors">
+                Motorcycles
               </Link>
-            ) : (
-              <>
+              <Link href="/compare" className="text-sm font-semibold text-zinc-300 hover:text-white transition-colors">
+                Compare
+              </Link>
+              <Link href="/rankings" className="text-sm font-semibold text-zinc-300 hover:text-white transition-colors">
+                Rankings
+              </Link>
+              <Link href="/garage" className="text-sm font-semibold text-zinc-300 hover:text-white transition-colors">
+                Garage
+              </Link>
+            </nav>
+
+            {/* Auth Buttons */}
+            <div className="hidden md:flex items-center gap-4">
+              {session ? (
                 <Link
-                  href="/login"
-                  className="text-sm font-semibold text-zinc-400 hover:text-zinc-50 transition-colors"
+                  href="/dashboard"
+                  className="group flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#FF5A1F] to-[#FF3D00] px-5 py-2.5 text-sm font-semibold text-white shadow-glow hover:shadow-glow-strong transition-all duration-300"
                 >
-                  Sign In
+                  Dashboard
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
-                <Link
-                  href="/register"
-                  className="rounded-lg bg-red-600 px-4 py-1.5 text-sm font-semibold text-white hover:bg-red-500 shadow-[0_0_15px_rgba(239,68,68,0.2)] hover:shadow-[0_0_20px_rgba(239,68,68,0.4)] transition-all"
-                >
-                  Register
-                </Link>
-              </>
-            )}
+              ) : (
+                <>
+                  <Link
+                    href="/login"
+                    className="text-sm font-semibold text-zinc-400 hover:text-white transition-colors"
+                  >
+                    Sign In
+                  </Link>
+                  <Link
+                    href="/register"
+                    className="btn-premium px-5 py-2.5 text-sm font-semibold text-white"
+                  >
+                    Register
+                  </Link>
+                </>
+              )}
+            </div>
+
+            {/* Mobile Menu Button */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="md:hidden p-2 rounded-lg glass-dark text-zinc-300 hover:text-white transition-colors"
+            >
+              {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
           </div>
         </div>
+
+        {/* Mobile Menu */}
+        {mobileMenuOpen && (
+          <div className="md:hidden glass-dark border-t border-white/5">
+            <div className="mx-auto max-w-7xl px-6 py-4 space-y-4">
+              <Link href="/motorcycles" className="block text-sm font-semibold text-zinc-300 hover:text-white transition-colors py-2">
+                Motorcycles
+              </Link>
+              <Link href="/compare" className="block text-sm font-semibold text-zinc-300 hover:text-white transition-colors py-2">
+                Compare
+              </Link>
+              <Link href="/rankings" className="block text-sm font-semibold text-zinc-300 hover:text-white transition-colors py-2">
+                Rankings
+              </Link>
+              <Link href="/garage" className="block text-sm font-semibold text-zinc-300 hover:text-white transition-colors py-2">
+                Garage
+              </Link>
+              <div className="pt-4 border-t border-white/5 flex flex-col gap-3">
+                {session ? (
+                  <Link
+                    href="/dashboard"
+                    className="btn-premium inline-flex items-center justify-center gap-2 text-white"
+                  >
+                    Dashboard
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                ) : (
+                  <>
+                    <Link
+                      href="/login"
+                      className="text-sm font-semibold text-zinc-400 hover:text-white transition-colors text-center py-2"
+                    >
+                      Sign In
+                    </Link>
+                    <Link
+                      href="/register"
+                      className="btn-premium inline-flex items-center justify-center text-white"
+                    >
+                      Register
+                    </Link>
+                  </>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
       </header>
 
-      {/* Hero Section */}
-      <main className="relative z-10 mx-auto max-w-7xl px-6 py-20 lg:px-8 lg:py-32">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-7 flex flex-col items-start text-left">
-            {/* Price Gate Badge */}
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-red-500/30 bg-red-500/10 px-3.5 py-1 text-xs font-semibold text-red-500 backdrop-blur-sm">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              <span>THE APEX GATE: CLASS-A ENGINES ONLY (≥ ₹1.25 LAKH)</span>
-            </div>
+      {/* Premium Hero Section */}
+      <PremiumHero />
 
-            <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl font-sans">
-              Indian Motorcycle <br />
-              <span className="bg-gradient-to-r from-red-500 via-orange-500 to-red-600 bg-clip-text text-transparent">
-                Telemetry & Analytics
-              </span>
-            </h1>
-
-            <p className="mt-6 text-base text-zinc-400 sm:text-lg max-w-xl leading-relaxed">
-              Track price developments, compare multi-year spec changes with deep telemetry, and manage your custom garage. Strictly monitoring elite motorcycles of high ex-showroom pricing.
-            </p>
-
-            <div className="mt-10 flex flex-wrap gap-4">
-              <Link
-                href={session ? "/dashboard" : "/login"}
-                className="group inline-flex items-center gap-2 rounded-xl bg-red-600 px-6 py-3 text-sm font-bold text-white hover:bg-red-500 shadow-[0_0_20px_rgba(239,68,68,0.3)] transition-all hover:scale-[1.02]"
-              >
-                Access Dashboard
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-              <Link
-                href="#features"
-                className="inline-flex items-center rounded-xl bg-zinc-900 border border-zinc-800 px-6 py-3 text-sm font-bold text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors"
-              >
-                Learn More
-              </Link>
-            </div>
-          </div>
-
-          {/* Visual Showcase Card */}
-          <div className="lg:col-span-5 relative">
-            <div className="relative rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6 backdrop-blur-xl shadow-2xl">
-              <div className="absolute right-4 top-4 h-2 w-2 rounded-full bg-emerald-500 animate-ping" />
-              <div className="absolute right-4 top-4 h-2 w-2 rounded-full bg-emerald-500" />
-              
-              <div className="flex items-center justify-between border-b border-zinc-800 pb-4 mb-4">
-                <span className="text-xs font-bold tracking-widest text-zinc-500 uppercase">Live Telemetry Feed</span>
-                <span className="text-xs text-red-500 font-semibold font-mono">10 active units</span>
-              </div>
-
-              {/* Fake specs visualization */}
-              <div className="space-y-4 font-mono text-xs text-zinc-400">
-                <div className="rounded bg-zinc-950/80 p-3 border border-zinc-900">
-                  <div className="flex justify-between text-zinc-300 font-bold mb-1">
-                    <span>KTM Duke 390</span>
-                    <span className="text-red-500">₹3,11,000</span>
-                  </div>
-                  <div className="grid grid-cols-2 gap-1 text-[11px] text-zinc-500">
-                    <span>Power: 45 PS</span>
-                    <span>Torque: 39 Nm</span>
-                  </div>
-                </div>
-
-                <div className="rounded bg-zinc-950/80 p-3 border border-zinc-900">
-                  <div className="flex justify-between text-zinc-300 font-bold mb-1">
-                    <span>Royal Enfield Himalayan 450</span>
-                    <span className="text-red-500">₹2,85,000</span>
-                  </div>
-                  <div className="grid grid-cols-2 gap-1 text-[11px] text-zinc-500">
-                    <span>Power: 40 PS</span>
-                    <span>Torque: 40 Nm</span>
-                  </div>
-                </div>
-
-                <div className="rounded bg-zinc-950/80 p-3 border border-zinc-900">
-                  <div className="flex justify-between text-zinc-300 font-bold mb-1">
-                    <span>Triumph Speed 400</span>
-                    <span className="text-red-500">₹2,33,000</span>
-                  </div>
-                  <div className="grid grid-cols-2 gap-1 text-[11px] text-zinc-500">
-                    <span>Power: 40 PS</span>
-                    <span>Torque: 37.5 Nm</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </main>
-
-      {/* Features Grid */}
-      <section id="features" className="relative z-10 border-t border-zinc-900 bg-zinc-950/50 py-24 backdrop-blur-sm">
+      {/* Premium Features Section */}
+      <section className="premium-section py-24 relative">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-base font-bold tracking-widest text-red-500 uppercase">Core Architecture</h2>
-            <p className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl font-sans">
-              Engineered for Motorcycle Devotees
+          <div className="mx-auto max-w-2xl text-center mb-16 reveal">
+            <h2 className="text-base font-bold tracking-widest text-[#FF5A1F] uppercase mb-4">Premium Features</h2>
+            <p className="text-4xl font-bold tracking-tight text-white">
+              Engineered for <span className="gradient-text">Motorcycle Enthusiasts</span>
             </p>
           </div>
 
-          <div className="mx-auto mt-16 max-w-5xl sm:mt-20 lg:mt-24">
-            <dl className="grid max-w-xl grid-cols-1 gap-x-8 gap-y-16 lg:max-w-none lg:grid-cols-3">
-              <div className="flex flex-col items-start rounded-2xl border border-zinc-900 bg-zinc-900/20 p-6 hover:border-zinc-800 transition-colors">
-                <div className="rounded-lg bg-red-500/10 p-2 text-red-500">
-                  <Flame className="h-6 w-6" />
-                </div>
-                <dt className="mt-4 font-bold text-zinc-200">Price Development Tracker</dt>
-                <dd className="mt-2 text-sm text-zinc-400 leading-relaxed">
-                  Scrapes pricing dynamically to plot ex-showroom and local on-road trends in key metro cities.
-                </dd>
+          <div className="grid max-w-xl grid-cols-1 gap-8 lg:max-w-none lg:grid-cols-3">
+            <div className="premium-card group">
+              <div className="rounded-lg bg-gradient-to-br from-[#FF5A1F]/20 to-[#FF3D00]/20 p-3 text-[#FF5A1F] mb-4 group-hover:scale-110 transition-transform duration-300">
+                <Flame className="h-6 w-6" />
               </div>
+              <h3 className="text-xl font-bold text-white mb-2">Price Development Tracker</h3>
+              <p className="text-sm text-zinc-400 leading-relaxed">
+                Track ex-showroom and on-road price trends across major cities with dynamic scraping and historical analytics.
+              </p>
+            </div>
 
-              <div className="flex flex-col items-start rounded-2xl border border-zinc-900 bg-zinc-900/20 p-6 hover:border-zinc-800 transition-colors">
-                <div className="rounded-lg bg-red-500/10 p-2 text-red-500">
-                  <LineChart className="h-6 w-6" />
-                </div>
-                <dt className="mt-4 font-bold text-zinc-200">70+ Point Specification Telemetry</dt>
-                <dd className="mt-2 text-sm text-zinc-400 leading-relaxed">
-                  Compares annual updates. Filtered across dimensions: engine, dimensions, braking, safety, and electrical.
-                </dd>
+            <div className="premium-card group">
+              <div className="rounded-lg bg-gradient-to-br from-[#FF5A1F]/20 to-[#FF3D00]/20 p-3 text-[#FF5A1F] mb-4 group-hover:scale-110 transition-transform duration-300">
+                <LineChart className="h-6 w-6" />
               </div>
+              <h3 className="text-xl font-bold text-white mb-2">70+ Point Specification Telemetry</h3>
+              <p className="text-sm text-zinc-400 leading-relaxed">
+                Compare annual updates across engine, dimensions, braking, safety, and electrical specifications with deep analytics.
+              </p>
+            </div>
 
-              <div className="flex flex-col items-start rounded-2xl border border-zinc-900 bg-zinc-900/20 p-6 hover:border-zinc-800 transition-colors">
-                <div className="rounded-lg bg-red-500/10 p-2 text-red-500">
-                  <Heart className="h-6 w-6" />
-                </div>
-                <dt className="mt-4 font-bold text-zinc-200">Personal Garage Manager</dt>
-                <dd className="mt-2 text-sm text-zinc-400 leading-relaxed">
-                  Pin your favorite machinery to your profile and analyze composite garage performance and telemetry.
-                </dd>
+            <div className="premium-card group">
+              <div className="rounded-lg bg-gradient-to-br from-[#FF5A1F]/20 to-[#FF3D00]/20 p-3 text-[#FF5A1F] mb-4 group-hover:scale-110 transition-transform duration-300">
+                <Heart className="h-6 w-6" />
               </div>
-            </dl>
+              <h3 className="text-xl font-bold text-white mb-2">Personal Garage Manager</h3>
+              <p className="text-sm text-zinc-400 leading-relaxed">
+                Build your dream garage, analyze composite performance, and track your favorite motorcycles with premium tools.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="relative z-10 border-t border-zinc-900 bg-zinc-950 py-8 text-center text-xs text-zinc-600">
-        <p>© 2026 ApexMoto. All rights reserved. Class-A India Motorcycle Telemetry Engine.</p>
+      {/* Premium Footer */}
+      <footer className="border-t border-white/5 bg-[#050505] py-12">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+            <div className="space-y-4">
+              <div className="flex items-center gap-2">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#FF5A1F] to-[#FF3D00] text-white font-bold">
+                  A
+                </div>
+                <span className="font-bold tracking-wider text-white uppercase">ApexMoto</span>
+              </div>
+              <p className="text-sm text-zinc-500">
+                Premium motorcycle comparison platform for enthusiasts.
+              </p>
+            </div>
+            
+            <div>
+              <h4 className="font-semibold text-white mb-4">Explore</h4>
+              <ul className="space-y-2 text-sm text-zinc-400">
+                <li><Link href="/motorcycles" className="hover:text-white transition-colors">Motorcycles</Link></li>
+                <li><Link href="/compare" className="hover:text-white transition-colors">Compare</Link></li>
+                <li><Link href="/rankings" className="hover:text-white transition-colors">Rankings</Link></li>
+                <li><Link href="/garage" className="hover:text-white transition-colors">Garage</Link></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="font-semibold text-white mb-4">Categories</h4>
+              <ul className="space-y-2 text-sm text-zinc-400">
+                <li><Link href="/motorcycles?category=retro" className="hover:text-white transition-colors">Retro Classics</Link></li>
+                <li><Link href="/motorcycles?category=sport" className="hover:text-white transition-colors">Sport Bikes</Link></li>
+                <li><Link href="/motorcycles?category=adventure" className="hover:text-white transition-colors">Adventure</Link></li>
+                <li><Link href="/motorcycles?category=electric" className="hover:text-white transition-colors">Electric</Link></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="font-semibold text-white mb-4">Account</h4>
+              <ul className="space-y-2 text-sm text-zinc-400">
+                {session ? (
+                  <>
+                    <li><Link href="/dashboard" className="hover:text-white transition-colors">Dashboard</Link></li>
+                    <li><Link href="/garage" className="hover:text-white transition-colors">My Garage</Link></li>
+                  </>
+                ) : (
+                  <>
+                    <li><Link href="/login" className="hover:text-white transition-colors">Sign In</Link></li>
+                    <li><Link href="/register" className="hover:text-white transition-colors">Register</Link></li>
+                  </>
+                )}
+              </ul>
+            </div>
+          </div>
+
+          <div className="border-t border-white/5 pt-8 text-center text-sm text-zinc-600">
+            <p>© 2026 ApexMoto. All rights reserved. Premium Motorcycle Comparison Platform.</p>
+          </div>
+        </div>
       </footer>
     </div>
   );

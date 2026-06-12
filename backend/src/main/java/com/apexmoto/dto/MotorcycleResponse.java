@@ -1,5 +1,6 @@
 package com.apexmoto.dto;
 
+import com.apexmoto.entity.MotorcycleSection;
 import com.apexmoto.entity.MotorcycleStyle;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -24,6 +25,7 @@ public class MotorcycleResponse implements Serializable {
     private String make;
     private String model;
     private MotorcycleStyle style;
+    private MotorcycleSection section;
     private String heroImageUrl;
     private String tagLine;
     private Boolean isActive;
@@ -40,4 +42,7 @@ public class MotorcycleResponse implements Serializable {
     // Metadata
     private String createdAt;
     private String updatedAt;
+
+    // Basic specs for the grid
+    private java.util.Map<String, Object> specs;
 }

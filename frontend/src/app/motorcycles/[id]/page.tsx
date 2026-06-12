@@ -1,13 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { useSession } from "next-auth/react";
 import { motion } from "framer-motion";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Button } from "@/components/ui/button";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Heart, ArrowLeft, TrendingUp, Zap, Gauge } from "lucide-react";
+import { Heart, ArrowLeft, TrendingUp, Zap, Gauge, Fuel, Settings, Shield, Eye, Wrench, Box, Disc, Award, Star } from "lucide-react";
 import { apiClient } from "@/lib/api";
 import Link from "next/link";
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
@@ -17,8 +13,12 @@ interface Motorcycle {
   make: string;
   model: string;
   style: string;
+  section: string;
   heroImageUrl: string;
+  tagLine: string;
   isActive: boolean;
+  latestExShowroomPrice: number | null;
+  latestOnRoadPrice: number | null;
 }
 
 interface PriceHistory {
@@ -30,106 +30,22 @@ interface PriceHistory {
   recordedTimestamp: string;
 }
 
+// Matches the actual snake_case keys stored in PostgreSQL JSONB by DataSeeder.java
 interface SpecData {
-  engine?: {
-    capacity?: string;
-    cylinders?: string;
-    boreStroke?: string;
-    compressionRatio?: string;
-    type?: string;
-    maxPower?: string;
-    maxTorque?: string;
-    powerToWeight?: string;
-    torqueToWeight?: string;
-    redlineRpm?: string;
-  };
-  performance?: {
-    topSpeed?: string;
-    zeroToSixty?: string;
-    zeroToHundred?: string;
-    quarterMile?: string;
-    rollOn?: string;
-    gearWiseSpeed?: string;
-  };
-  fuelSystem?: {
-    type?: string;
-    tankCapacity?: string;
-    reserve?: string;
-    mileage?: string;
-    realWorldMileage?: string;
-    range?: string;
-  };
-  transmission?: {
-    gears?: string;
-    ratios?: string;
-    slipperClutch?: string;
-    quickShifter?: string;
-    assistClutch?: string;
-    driveType?: string;
-  };
-  suspension?: {
-    front?: string;
-    rear?: string;
-    travel?: string;
-    adjustability?: string;
-  };
-  brakes?: {
-    frontDiscSize?: string;
-    rearDiscSize?: string;
-    drum?: string;
-    abs?: string;
-    brakeBrand?: string;
-  };
-  tyresAndWheels?: {
-    frontSize?: string;
-    rearSize?: string;
-    tubeless?: string;
-    radial?: string;
-    alloySpoke?: string;
-    wheelSize?: string;
-  };
-  dimensions?: {
-    kerbWeight?: string;
-    clearance?: string;
-    seatHeight?: string;
-    wheelbase?: string;
-    lengthWidthHeight?: string;
-  };
-  chassis?: {
-    frameType?: string;
-    swingarm?: string;
-  };
-  electronics?: {
-    tractionControl?: string;
-    ridingModes?: string;
-    cruiseControl?: string;
-    launchControl?: string;
-    wheelieControl?: string;
-  };
-  lightingAndCluster?: {
-    ledHeadlamp?: string;
-    ledDrl?: string;
-    ledIndicators?: string;
-    ledTail?: string;
-    clusterType?: string;
-    bluetooth?: string;
-    navigation?: string;
-  };
-  comfortAndSafety?: {
-    seatType?: string;
-    handlebarFootpegPos?: string;
-    windProtection?: string;
-    vibrations?: string;
-    hazardLights?: string;
-    killSwitch?: string;
-  };
-  ownership?: {
-    serviceCostInterval?: string;
-    sparePartsCost?: string;
-    reliability?: string;
-    resaleValue?: string;
-    warranty?: string;
-  };
+  engine?: Record<string, unknown>;
+  performance?: Record<string, unknown>;
+  fuel_system?: Record<string, unknown>;
+  transmission?: Record<string, unknown>;
+  suspension?: Record<string, unknown>;
+  brakes?: Record<string, unknown>;
+  tyres_wheels?: Record<string, unknown>;
+  dimensions?: Record<string, unknown>;
+  chassis?: Record<string, unknown>;
+  electronics?: Record<string, unknown>;
+  lighting_cluster?: Record<string, unknown>;
+  comfort_safety?: Record<string, unknown>;
+  ownership?: Record<string, unknown>;
+  [key: string]: Record<string, unknown> | undefined;
 }
 
 interface TechnicalSpecSnapshot {
@@ -139,6 +55,20 @@ interface TechnicalSpecSnapshot {
   specData: SpecData;
 }
 
+/** Convert snake_case keys like "front_disc_size" to "Front Disc Size" */
+function formatSpecKey(key: string): string {
+  return key
+    .replace(/_/g, " ")
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
+/** Format spec values for display */
+function formatSpecValue(value: unknown): string {
+  if (value === null || value === undefined || value === "") return "—";
+  if (typeof value === "boolean") return value ? "Yes ✓" : "No";
+  return String(value);
+}
+
 export default function MotorcycleDetailPage({ params }: { params: { id: string } }) {
   const { data: session } = useSession();
   const [motorcycle, setMotorcycle] = useState<Motorcycle | null>(null);
@@ -146,6 +76,50 @@ export default function MotorcycleDetailPage({ params }: { params: { id: string 
   const [specSnapshots, setSpecSnapshots] = useState<TechnicalSpecSnapshot[]>([]);
   const [inGarage, setInGarage] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [activeTab, setActiveTab] = useState("overview");
+
+  const fetchMotorcycle = useCallback(async () => {
+    try {
+      const res = await apiClient.get(`/api/v1/motorcycles/${params.id}`);
+      setMotorcycle(res.data);
+    } catch (error) {
+      console.error("Failed to fetch motorcycle:", error);
+    }
+  }, [params.id]);
+
+  const fetchPriceHistory = useCallback(async () => {
+    try {
+      const res = await apiClient.get(`/api/v1/motorcycles/${params.id}/prices`);
+      setPriceHistory(res.data);
+    } catch (error) {
+      console.error("Failed to fetch price history:", error);
+    }
+  }, [params.id]);
+
+  const fetchSpecSnapshots = useCallback(async () => {
+    try {
+      const res = await apiClient.get(`/api/v1/motorcycles/${params.id}/specs`);
+      // API returns a single SpecSnapshotResponse, wrap it in an array
+      if (res.data && !Array.isArray(res.data)) {
+        setSpecSnapshots([res.data]);
+      } else {
+        setSpecSnapshots(res.data || []);
+      }
+    } catch (error) {
+      console.error("Failed to fetch spec snapshots:", error);
+    } finally {
+      setLoading(false);
+    }
+  }, [params.id]);
+
+  const checkGarageStatus = useCallback(async () => {
+    try {
+      const res = await apiClient.get("/api/v1/garage");
+      setInGarage(res.data.some((item: { motorcycleId: string }) => item.motorcycleId === params.id));
+    } catch (error) {
+      console.error("Failed to check garage status:", error);
+    }
+  }, [params.id]);
 
   useEffect(() => {
     fetchMotorcycle();
@@ -154,45 +128,7 @@ export default function MotorcycleDetailPage({ params }: { params: { id: string 
     if (session) {
       checkGarageStatus();
     }
-  }, [params.id, session]);
-
-  const fetchMotorcycle = async () => {
-    try {
-      const res = await apiClient.get(`/api/v1/motorcycles/${params.id}`);
-      setMotorcycle(res.data);
-    } catch (error) {
-      console.error("Failed to fetch motorcycle:", error);
-    }
-  };
-
-  const fetchPriceHistory = async () => {
-    try {
-      const res = await apiClient.get(`/api/v1/motorcycles/${params.id}/price-history`);
-      setPriceHistory(res.data);
-    } catch (error) {
-      console.error("Failed to fetch price history:", error);
-    }
-  };
-
-  const fetchSpecSnapshots = async () => {
-    try {
-      const res = await apiClient.get(`/api/v1/motorcycles/${params.id}/specs`);
-      setSpecSnapshots(res.data);
-    } catch (error) {
-      console.error("Failed to fetch spec snapshots:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const checkGarageStatus = async () => {
-    try {
-      const res = await apiClient.get("/api/v1/garage");
-      setInGarage(res.data.some((item: { motorcycleId: string }) => item.motorcycleId === params.id));
-    } catch (error) {
-      console.error("Failed to check garage status:", error);
-    }
-  };
+  }, [params.id, session, fetchMotorcycle, fetchPriceHistory, fetchSpecSnapshots, checkGarageStatus]);
 
   const toggleGarage = async () => {
     if (!session) return;
@@ -211,7 +147,7 @@ export default function MotorcycleDetailPage({ params }: { params: { id: string 
   };
 
   const formatPrice = (price: number) => {
-    return `₹${(price / 100000).toFixed(2)} Lakh`;
+    return `₹${(price / 100000).toFixed(2)}L`;
   };
 
   const formatDate = (dateString: string) => {
@@ -229,310 +165,386 @@ export default function MotorcycleDetailPage({ params }: { params: { id: string 
       onRoad: item.onRoadPrice / 100000,
     }));
 
-  const latestSpecs = specSnapshots.length > 0 ? specSnapshots[specSnapshots.length - 1].specData : null;
+  const latestSpecs: SpecData | null = specSnapshots.length > 0 ? specSnapshots[0].specData : null;
 
-  const renderSpecValue = (value: string | undefined, previousValue?: string) => {
-    if (!value) return <span className="text-zinc-600">—</span>;
+  const CATEGORY_CONFIG: { key: string; title: string; icon: React.ReactNode }[] = [
+    { key: "engine", title: "Engine", icon: <Zap className="h-4 w-4" /> },
+    { key: "performance", title: "Performance", icon: <Gauge className="h-4 w-4" /> },
+    { key: "fuel_system", title: "Fuel System", icon: <Fuel className="h-4 w-4" /> },
+    { key: "transmission", title: "Transmission", icon: <Settings className="h-4 w-4" /> },
+    { key: "suspension", title: "Suspension", icon: <Box className="h-4 w-4" /> },
+    { key: "brakes", title: "Brakes", icon: <Disc className="h-4 w-4" /> },
+    { key: "tyres_wheels", title: "Tyres & Wheels", icon: <TrendingUp className="h-4 w-4" /> },
+    { key: "dimensions", title: "Dimensions", icon: <Box className="h-4 w-4" /> },
+    { key: "chassis", title: "Chassis", icon: <Settings className="h-4 w-4" /> },
+    { key: "electronics", title: "Electronics", icon: <Zap className="h-4 w-4" /> },
+    { key: "lighting_cluster", title: "Lighting & Cluster", icon: <Eye className="h-4 w-4" /> },
+    { key: "comfort_safety", title: "Comfort & Safety", icon: <Shield className="h-4 w-4" /> },
+    { key: "ownership", title: "Ownership", icon: <Wrench className="h-4 w-4" /> },
+  ];
+
+  const renderSpecCategory = (categoryKey: string, title: string, icon: React.ReactNode) => {
+    if (!latestSpecs) return null;
+    const data = latestSpecs[categoryKey];
+    if (!data || typeof data !== "object") return null;
     
-    const isUpgraded = previousValue && previousValue !== value;
-    
-    return (
-      <span className={isUpgraded ? "text-emerald-400 font-semibold" : "text-zinc-300"}>
-        {value}
-        {isUpgraded && <span className="ml-1 text-xs text-emerald-500">(↑)</span>}
-      </span>
+    const entries = Object.entries(data).filter(([, value]) => 
+      value !== undefined && value !== null && value !== ""
     );
-  };
-
-  const renderSpecCategory = (title: string, icon: React.ReactNode, data?: Record<string, unknown> | null, previousData?: Record<string, unknown> | null) => {
-    if (!data) return null;
-
-    const entries = Object.entries(data).filter(([, value]) => value !== undefined && value !== null);
-
     if (entries.length === 0) return null;
 
     return (
-      <AccordionItem value={title.toLowerCase().replace(/\s+/g, "-")} className="border-zinc-800">
-        <AccordionTrigger className="text-zinc-200 hover:text-zinc-50">
-          <div className="flex items-center gap-2">
+      <div key={categoryKey} className="premium-card">
+        <div className="flex items-center gap-3 mb-4">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-[#FF5A1F]/20 to-[#FF3D00]/20 text-[#FF5A1F]">
             {icon}
-            <span className="font-semibold">{title}</span>
           </div>
-        </AccordionTrigger>
-        <AccordionContent className="pt-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {entries.map(([key, value]) => (
-              <div key={key} className="flex justify-between items-start border-b border-zinc-900 pb-2">
-                <span className="text-sm text-zinc-500 capitalize">
-                  {key.replace(/([A-Z])/g, " $1").trim()}
-                </span>
-                <span className="text-sm text-right">
-                  {renderSpecValue(value as string, previousData?.[key as keyof typeof previousData] as string)}
-                </span>
-              </div>
-            ))}
+          <div>
+            <h3 className="text-lg font-bold text-white">{title}</h3>
+            <p className="text-xs text-zinc-500">{entries.length} specifications</p>
           </div>
-        </AccordionContent>
-      </AccordionItem>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {entries.map(([key, value]) => (
+            <div key={key} className="flex justify-between items-start border-b border-[#1E1E1E] pb-3">
+              <span className="text-sm text-zinc-400">
+                {formatSpecKey(key)}
+              </span>
+              <span className="text-sm text-white text-right font-semibold">
+                {formatSpecValue(value)}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
     );
   };
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-zinc-950 flex items-center justify-center">
-        <div className="text-zinc-400">Loading motorcycle details...</div>
+      <div className="min-h-screen bg-[#050505] flex items-center justify-center">
+        <div className="text-center">
+          <div className="inline-block h-8 w-8 animate-spin rounded-full border-2 border-[#FF5A1F] border-t-transparent" />
+          <p className="mt-4 text-zinc-400">Loading motorcycle details...</p>
+        </div>
       </div>
     );
   }
 
   if (!motorcycle) {
     return (
-      <div className="min-h-screen bg-zinc-950 flex items-center justify-center">
+      <div className="min-h-screen bg-[#050505] flex items-center justify-center">
         <div className="text-zinc-400">Motorcycle not found.</div>
       </div>
     );
   }
 
+  // Count total spec fields
+  const totalSpecFields = latestSpecs
+    ? Object.values(latestSpecs).reduce((sum, cat) => {
+        if (cat && typeof cat === "object") {
+          return sum + Object.keys(cat).length;
+        }
+        return sum;
+      }, 0)
+    : 0;
+
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-50">
-      {/* Header */}
-      <header className="border-b border-zinc-900 bg-zinc-950/80 backdrop-blur-sm sticky top-0 z-50">
+    <div className="min-h-screen bg-[#050505] text-zinc-50">
+      {/* Premium Header */}
+      <header className="fixed top-0 left-0 right-0 z-50 glass-dark border-b border-white/5">
         <div className="mx-auto max-w-7xl px-6 py-4">
           <div className="flex items-center justify-between">
             <Link
               href="/motorcycles"
-              className="flex items-center gap-2 text-sm text-zinc-400 hover:text-zinc-50 transition-colors"
+              className="flex items-center gap-2 text-sm text-zinc-400 hover:text-white transition-colors"
             >
               <ArrowLeft className="h-4 w-4" />
-              Back to Grid
+              Back to Motorcycles
             </Link>
             {session && (
-              <Button
-                variant="ghost"
-                size="icon"
+              <button
                 onClick={toggleGarage}
-                className={inGarage ? "text-red-500 hover:text-red-400" : "text-zinc-500 hover:text-red-500"}
+                className={`p-2 rounded-lg glass-dark transition-all ${
+                  inGarage ? "text-[#FF5A1F]" : "text-zinc-400 hover:text-white"
+                }`}
               >
                 <Heart className={`h-5 w-5 ${inGarage ? "fill-current" : ""}`} />
-              </Button>
+              </button>
             )}
           </div>
         </div>
       </header>
 
       {/* Hero Section */}
-      <div className="relative">
-        <div className="aspect-video bg-zinc-950 relative overflow-hidden">
+      <div className="relative pt-20">
+        <div className="aspect-[21/9] max-h-[600px] bg-[#0A0A0A] relative overflow-hidden">
           {motorcycle.heroImageUrl ? (
             <img
               src={motorcycle.heroImageUrl}
               alt={`${motorcycle.make} ${motorcycle.model}`}
               className="w-full h-full object-cover"
+              onError={(e) => {
+                const target = e.target as HTMLImageElement;
+                target.style.display = 'none';
+              }}
             />
           ) : (
             <div className="w-full h-full flex items-center justify-center text-zinc-700">
               <span className="text-8xl font-bold">{motorcycle.make[0]}</span>
             </div>
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/50 to-transparent" />
-        </div>
-
-        <div className="mx-auto max-w-7xl px-6 -mt-20 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <Card className="border-zinc-800 bg-zinc-900/80 backdrop-blur-xl">
-              <CardContent className="p-6">
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                  <div>
-                    <div className="text-sm font-semibold text-red-500 uppercase tracking-wider mb-1">
-                      {motorcycle.make}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/70 to-transparent" />
+          
+          {/* Floating Info Card */}
+          <div className="absolute bottom-0 left-0 right-0 p-6 md:p-12">
+            <div className="mx-auto max-w-7xl">
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+                className="glass-dark rounded-2xl p-6 md:p-8 border border-white/5"
+              >
+                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                  <div className="flex-1">
+                    <div className="flex items-center gap-3 mb-3">
+                      <span className="text-xs font-bold text-[#FF5A1F] uppercase tracking-wider">
+                        {motorcycle.make}
+                      </span>
+                      <span className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">
+                        {motorcycle.section}
+                      </span>
                     </div>
-                    <h1 className="text-3xl font-bold text-zinc-50">{motorcycle.model}</h1>
-                    <div className="text-sm text-zinc-400 mt-1">{motorcycle.style}</div>
+                    <h1 className="text-4xl md:text-5xl font-bold text-white mb-2">{motorcycle.model}</h1>
+                    {motorcycle.tagLine && (
+                      <p className="text-lg text-zinc-400 italic">&ldquo;{motorcycle.tagLine}&rdquo;</p>
+                    )}
                   </div>
-                  {priceHistory.length > 0 && (
-                    <div className="text-right">
-                      <div className="text-sm text-zinc-500">Latest Price</div>
-                      <div className="text-2xl font-bold text-red-500">
-                        {formatPrice(priceHistory[priceHistory.length - 1].exShowroomPrice)}
-                      </div>
-                      <div className="text-xs text-zinc-500">Ex-Showroom</div>
+                  {motorcycle.latestExShowroomPrice && (
+                    <div className="text-left md:text-right">
+                      <p className="text-sm text-zinc-500 mb-1">Starting at</p>
+                      <p className="text-4xl font-bold gradient-text">
+                        {formatPrice(motorcycle.latestExShowroomPrice)}
+                      </p>
+                      {motorcycle.latestOnRoadPrice && (
+                        <p className="text-sm text-zinc-400 mt-1">
+                          On-Road: {formatPrice(motorcycle.latestOnRoadPrice)}
+                        </p>
+                      )}
                     </div>
                   )}
                 </div>
-              </CardContent>
-            </Card>
-          </motion.div>
+              </motion.div>
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Telemetry Dashboard */}
-      <main className="mx-auto max-w-7xl px-6 py-8">
-        <Tabs defaultValue="overview" className="space-y-6">
-          <TabsList className="bg-zinc-900 border border-zinc-800">
-            <TabsTrigger value="overview">Overview</TabsTrigger>
-            <TabsTrigger value="market-trends">Market Trends</TabsTrigger>
-            <TabsTrigger value="technical-telemetry">Technical Telemetry</TabsTrigger>
-          </TabsList>
-
-          <TabsContent value="overview" className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <Card className="border-zinc-800 bg-zinc-900/50">
-                <CardHeader className="pb-3">
-                  <CardTitle className="text-sm font-semibold text-zinc-400 flex items-center gap-2">
-                    <TrendingUp className="h-4 w-4 text-red-500" />
-                    Price Tracking
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="text-2xl font-bold text-zinc-50">{priceHistory.length}</div>
-                  <div className="text-xs text-zinc-500 mt-1">Price records</div>
-                </CardContent>
-              </Card>
-
-              <Card className="border-zinc-800 bg-zinc-900/50">
-                <CardHeader className="pb-3">
-                  <CardTitle className="text-sm font-semibold text-zinc-400 flex items-center gap-2">
-                    <Zap className="h-4 w-4 text-red-500" />
-                    Spec Snapshots
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="text-2xl font-bold text-zinc-50">{specSnapshots.length}</div>
-                  <div className="text-xs text-zinc-500 mt-1">Model years tracked</div>
-                </CardContent>
-              </Card>
-
-              <Card className="border-zinc-800 bg-zinc-900/50">
-                <CardHeader className="pb-3">
-                  <CardTitle className="text-sm font-semibold text-zinc-400 flex items-center gap-2">
-                    <Gauge className="h-4 w-4 text-red-500" />
-                    Data Points
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="text-2xl font-bold text-zinc-50">70+</div>
-                  <div className="text-xs text-zinc-500 mt-1">Spec categories</div>
-                </CardContent>
-              </Card>
+      {/* Premium Metrics */}
+      <div className="mx-auto max-w-7xl px-6 py-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+          <div className="premium-card text-center">
+            <div className="flex items-center justify-center mb-2">
+              <TrendingUp className="h-5 w-5 text-[#FF5A1F]" />
             </div>
+            <div className="text-2xl font-bold text-white">{priceHistory.length}</div>
+            <div className="text-xs text-zinc-500">Price Records</div>
+          </div>
+          <div className="premium-card text-center">
+            <div className="flex items-center justify-center mb-2">
+              <Zap className="h-5 w-5 text-[#FF5A1F]" />
+            </div>
+            <div className="text-2xl font-bold text-white">{specSnapshots.length}</div>
+            <div className="text-xs text-zinc-500">Spec Snapshots</div>
+          </div>
+          <div className="premium-card text-center">
+            <div className="flex items-center justify-center mb-2">
+              <Gauge className="h-5 w-5 text-[#FF5A1F]" />
+            </div>
+            <div className="text-2xl font-bold text-white">{totalSpecFields}</div>
+            <div className="text-xs text-zinc-500">Data Points</div>
+          </div>
+          <div className="premium-card text-center">
+            <div className="flex items-center justify-center mb-2">
+              <Award className="h-5 w-5 text-[#FF5A1F]" />
+            </div>
+            <div className="text-2xl font-bold text-white">{motorcycle.style}</div>
+            <div className="text-xs text-zinc-500">Style</div>
+          </div>
+        </div>
 
+        {/* Premium Tabs */}
+        <div className="flex gap-2 mb-8 overflow-x-auto pb-2">
+          {[
+            { id: "overview", label: "Overview", icon: Star },
+            { id: "specs", label: "Specifications", icon: Settings },
+            { id: "market", label: "Market Trends", icon: TrendingUp },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={`flex items-center gap-2 px-6 py-3 rounded-lg font-semibold transition-all whitespace-nowrap ${
+                activeTab === tab.id
+                  ? "bg-gradient-to-r from-[#FF5A1F] to-[#FF3D00] text-white shadow-glow"
+                  : "glass-dark text-zinc-400 hover:text-white hover:border-[#FF5A1F]/30"
+              }`}
+            >
+              <tab.icon className="h-4 w-4" />
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Tab Content */}
+        {activeTab === "overview" && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            className="space-y-6"
+          >
+            {/* Quick Specs */}
             {latestSpecs && (
-              <Card className="border-zinc-800 bg-zinc-900/50">
-                <CardHeader>
-                  <CardTitle>Quick Specs</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    {latestSpecs.engine?.maxPower && (
-                      <div>
-                        <div className="text-xs text-zinc-500">Max Power</div>
-                        <div className="text-lg font-semibold text-zinc-50">{latestSpecs.engine.maxPower}</div>
-                      </div>
-                    )}
-                    {latestSpecs.engine?.maxTorque && (
-                      <div>
-                        <div className="text-xs text-zinc-500">Max Torque</div>
-                        <div className="text-lg font-semibold text-zinc-50">{latestSpecs.engine.maxTorque}</div>
-                      </div>
-                    )}
-                    {latestSpecs.engine?.capacity && (
-                      <div>
-                        <div className="text-xs text-zinc-500">Capacity</div>
-                        <div className="text-lg font-semibold text-zinc-50">{latestSpecs.engine.capacity}</div>
-                      </div>
-                    )}
-                    {latestSpecs.dimensions?.kerbWeight && (
-                      <div>
-                        <div className="text-xs text-zinc-500">Kerb Weight</div>
-                        <div className="text-lg font-semibold text-zinc-50">{latestSpecs.dimensions.kerbWeight}</div>
-                      </div>
-                    )}
-                  </div>
-                </CardContent>
-              </Card>
+              <div className="premium-card">
+                <h2 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
+                  <Gauge className="h-5 w-5 text-[#FF5A1F]" />
+                  Quick Specifications
+                </h2>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  {latestSpecs.engine?.max_power != null && (
+                    <div className="text-center p-4 rounded-lg bg-[#0A0A0A] border border-[#1E1E1E]">
+                      <div className="text-xs text-zinc-500 mb-1">Max Power</div>
+                      <div className="text-2xl font-bold text-[#FF5A1F]">{String(latestSpecs.engine.max_power)}</div>
+                    </div>
+                  )}
+                  {latestSpecs.engine?.max_torque != null && (
+                    <div className="text-center p-4 rounded-lg bg-[#0A0A0A] border border-[#1E1E1E]">
+                      <div className="text-xs text-zinc-500 mb-1">Max Torque</div>
+                      <div className="text-2xl font-bold text-[#FF5A1F]">{String(latestSpecs.engine.max_torque)}</div>
+                    </div>
+                  )}
+                  {latestSpecs.engine?.capacity_cc != null && (
+                    <div className="text-center p-4 rounded-lg bg-[#0A0A0A] border border-[#1E1E1E]">
+                      <div className="text-xs text-zinc-500 mb-1">Capacity</div>
+                      <div className="text-2xl font-bold text-[#FF5A1F]">{String(latestSpecs.engine.capacity_cc)} cc</div>
+                    </div>
+                  )}
+                  {latestSpecs.dimensions?.kerb_weight != null && (
+                    <div className="text-center p-4 rounded-lg bg-[#0A0A0A] border border-[#1E1E1E]">
+                      <div className="text-xs text-zinc-500 mb-1">Kerb Weight</div>
+                      <div className="text-2xl font-bold text-[#FF5A1F]">{String(latestSpecs.dimensions.kerb_weight)} kg</div>
+                    </div>
+                  )}
+                  {latestSpecs.fuel_system?.mileage != null && (
+                    <div className="text-center p-4 rounded-lg bg-[#0A0A0A] border border-[#1E1E1E]">
+                      <div className="text-xs text-zinc-500 mb-1">Mileage</div>
+                      <div className="text-2xl font-bold text-[#FF5A1F]">{String(latestSpecs.fuel_system.mileage)} kmpl</div>
+                    </div>
+                  )}
+                  {latestSpecs.fuel_system?.tank_capacity != null && (
+                    <div className="text-center p-4 rounded-lg bg-[#0A0A0A] border border-[#1E1E1E]">
+                      <div className="text-xs text-zinc-500 mb-1">Fuel Tank</div>
+                      <div className="text-2xl font-bold text-[#FF5A1F]">{String(latestSpecs.fuel_system.tank_capacity)} L</div>
+                    </div>
+                  )}
+                  {latestSpecs.brakes?.abs_type != null && (
+                    <div className="text-center p-4 rounded-lg bg-[#0A0A0A] border border-[#1E1E1E]">
+                      <div className="text-xs text-zinc-500 mb-1">ABS</div>
+                      <div className="text-2xl font-bold text-[#FF5A1F]">{String(latestSpecs.brakes.abs_type)}</div>
+                    </div>
+                  )}
+                  {latestSpecs.transmission?.gears != null && (
+                    <div className="text-center p-4 rounded-lg bg-[#0A0A0A] border border-[#1E1E1E]">
+                      <div className="text-xs text-zinc-500 mb-1">Gears</div>
+                      <div className="text-2xl font-bold text-[#FF5A1F]">{String(latestSpecs.transmission.gears)}-Speed</div>
+                    </div>
+                  )}
+                </div>
+              </div>
             )}
-          </TabsContent>
+          </motion.div>
+        )}
 
-          <TabsContent value="market-trends" className="space-y-6">
-            <Card className="border-zinc-800 bg-zinc-900/50">
-              <CardHeader>
-                <CardTitle>Price History</CardTitle>
-              </CardHeader>
-              <CardContent>
-                {chartData.length > 0 ? (
-                  <div className="h-[400px]">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <AreaChart data={chartData}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#27272a" />
-                        <XAxis dataKey="date" stroke="#71717a" />
-                        <YAxis stroke="#71717a" />
-                        <Tooltip
-                          contentStyle={{
-                            backgroundColor: "#18181b",
-                            border: "1px solid #27272a",
-                            borderRadius: "0",
-                          }}
-                          itemStyle={{ color: "#fafafa" }}
-                          labelStyle={{ color: "#a1a1aa" }}
-                        />
-                        <Area
-                          dataKey="exShowroom"
-                          stroke="#ef4444"
-                          fill="#ef4444"
-                          fillOpacity={0.3}
-                          name="Ex-Showroom (Lakh)"
-                        />
-                        <Area
-                          dataKey="onRoad"
-                          stroke="#f97316"
-                          fill="#f97316"
-                          fillOpacity={0.2}
-                          name="On-Road (Lakh)"
-                        />
-                      </AreaChart>
-                    </ResponsiveContainer>
-                  </div>
-                ) : (
-                  <div className="text-center py-20 text-zinc-500">No price history data available</div>
-                )}
-              </CardContent>
-            </Card>
-          </TabsContent>
+        {activeTab === "specs" && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            className="space-y-6"
+          >
+            <div className="premium-card">
+              <h2 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
+                <Settings className="h-5 w-5 text-[#FF5A1F]" />
+                Technical Specifications ({totalSpecFields} data points)
+              </h2>
+              {latestSpecs && totalSpecFields > 0 ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {CATEGORY_CONFIG.map(({ key, title, icon }) =>
+                    renderSpecCategory(key, title, icon)
+                  )}
+                </div>
+              ) : (
+                <div className="text-center py-20 text-zinc-500">
+                  <p className="mb-2">No technical specifications available</p>
+                  <p className="text-xs text-zinc-600">Specifications will be available soon</p>
+                </div>
+              )}
+            </div>
+          </motion.div>
+        )}
 
-          <TabsContent value="technical-telemetry" className="space-y-6">
-            <Card className="border-zinc-800 bg-zinc-900/50">
-              <CardHeader>
-                <CardTitle>Technical Specifications</CardTitle>
-              </CardHeader>
-              <CardContent>
-                {latestSpecs ? (
-                  <Accordion className="w-full">
-                    {renderSpecCategory("Engine", <Zap className="h-4 w-4 text-red-500" />, latestSpecs.engine)}
-                    {renderSpecCategory("Performance", <Gauge className="h-4 w-4 text-red-500" />, latestSpecs.performance)}
-                    {renderSpecCategory("Fuel System", <TrendingUp className="h-4 w-4 text-red-500" />, latestSpecs.fuelSystem)}
-                    {renderSpecCategory("Transmission", <Gauge className="h-4 w-4 text-red-500" />, latestSpecs.transmission)}
-                    {renderSpecCategory("Suspension", <Zap className="h-4 w-4 text-red-500" />, latestSpecs.suspension)}
-                    {renderSpecCategory("Brakes", <Gauge className="h-4 w-4 text-red-500" />, latestSpecs.brakes)}
-                    {renderSpecCategory("Tyres & Wheels", <TrendingUp className="h-4 w-4 text-red-500" />, latestSpecs.tyresAndWheels)}
-                    {renderSpecCategory("Dimensions", <Zap className="h-4 w-4 text-red-500" />, latestSpecs.dimensions)}
-                    {renderSpecCategory("Chassis", <Gauge className="h-4 w-4 text-red-500" />, latestSpecs.chassis)}
-                    {renderSpecCategory("Electronics", <TrendingUp className="h-4 w-4 text-red-500" />, latestSpecs.electronics)}
-                    {renderSpecCategory("Lighting & Cluster", <Zap className="h-4 w-4 text-red-500" />, latestSpecs.lightingAndCluster)}
-                    {renderSpecCategory("Comfort & Safety", <Gauge className="h-4 w-4 text-red-500" />, latestSpecs.comfortAndSafety)}
-                    {renderSpecCategory("Ownership", <TrendingUp className="h-4 w-4 text-red-500" />, latestSpecs.ownership)}
-                  </Accordion>
-                ) : (
-                  <div className="text-center py-20 text-zinc-500">No technical specifications available</div>
-                )}
-              </CardContent>
-            </Card>
-          </TabsContent>
-        </Tabs>
-      </main>
+        {activeTab === "market" && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            className="space-y-6"
+          >
+            <div className="premium-card">
+              <h2 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
+                <TrendingUp className="h-5 w-5 text-[#FF5A1F]" />
+                Price History
+              </h2>
+              {chartData.length > 0 ? (
+                <div className="h-[400px]">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <AreaChart data={chartData}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="#1E1E1E" />
+                      <XAxis dataKey="date" stroke="#71717a" />
+                      <YAxis stroke="#71717a" />
+                      <Tooltip
+                        contentStyle={{
+                          backgroundColor: "#0A0A0A",
+                          border: "1px solid #1E1E1E",
+                          borderRadius: "0.5rem",
+                        }}
+                        itemStyle={{ color: "#fafafa" }}
+                        labelStyle={{ color: "#a1a1aa" }}
+                      />
+                      <Area
+                        dataKey="exShowroom"
+                        stroke="#FF5A1F"
+                        fill="#FF5A1F"
+                        fillOpacity={0.3}
+                        name="Ex-Showroom (Lakh)"
+                      />
+                      <Area
+                        dataKey="onRoad"
+                        stroke="#FF3D00"
+                        fill="#FF3D00"
+                        fillOpacity={0.2}
+                        name="On-Road (Lakh)"
+                      />
+                    </AreaChart>
+                  </ResponsiveContainer>
+                </div>
+              ) : (
+                <div className="text-center py-20 text-zinc-500">No price history data available</div>
+              )}
+            </div>
+          </motion.div>
+        )}
+      </div>
     </div>
   );
 }

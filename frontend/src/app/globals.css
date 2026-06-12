@@ -4,35 +4,61 @@
 
 @layer base {
   :root {
-    --background: 9 9 11;
+    /* Premium Dark Theme Colors */
+    --background: 5 5 5;
     --foreground: 250 250 250;
     
-    --card: 24 24 27;
+    /* Glassmorphism Card Colors */
+    --card: 10 10 10;
     --card-foreground: 250 250 250;
     
-    --popover: 24 24 27;
-    --popover-foreground: 250 250 250;
+    /* Glass Panel Colors */
+    --glass: 15 15 15;
+    --glass-foreground: 250 250 250;
     
-    --primary: 0 72% 51%;
+    /* Matte Black */
+    --matte-black: 8 8 8;
+    
+    /* Carbon Black */
+    --carbon-black: 12 12 12;
+    
+    /* Graphite */
+    --graphite: 17 17 17;
+    
+    /* Accent Colors */
+    --electric-orange: 25 95% 53%;
+    --racing-red: 0 72% 51%;
+    --titanium-silver: 210 20% 70%;
+    --neon-blue: 190 100% 50%;
+    --gold: 45 93% 47%;
+    
+    /* Primary Accent */
+    --primary: 25 95% 53%;
     --primary-foreground: 0 0% 100%;
     
-    --secondary: 39 39 42;
+    /* Secondary */
+    --secondary: 17 17 17;
     --secondary-foreground: 250 250 250;
     
-    --muted: 39 39 42;
+    /* Muted */
+    --muted: 15 15 15;
     --muted-foreground: 161 161 170;
     
-    --accent: 0 72% 51%;
+    /* Accent */
+    --accent: 25 95% 53%;
     --accent-foreground: 0 0% 100%;
     
+    /* Destructive */
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
     
-    --border: 63 63 70;
-    --input: 63 63 70;
-    --ring: 0 72% 51%;
+    /* Border */
+    --border: 30 30 30;
+    --input: 30 30 30;
+    --ring: 25 95% 53%;
     
-    --radius: 0rem;
+    /* Premium Radius */
+    --radius: 0.5rem;
   }
 }
 
@@ -42,10 +68,104 @@
   }
   
   body {
-    @apply bg-zinc-950 text-zinc-50 antialiased;
+    @apply bg-[#050505] text-zinc-50 antialiased;
+    background: linear-gradient(135deg, #050505 0%, #0A0A0A 50%, #050505 100%);
   }
   
   html {
-    @apply bg-zinc-950;
+    @apply bg-[#050505];
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Glassmorphism Effect */
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  
+  .glass-dark {
+    @apply bg-black/40 backdrop-blur-xl border border-white/5;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  
+  /* Premium Card */
+  .premium-card {
+    @apply glass-dark rounded-xl p-6 transition-all duration-300;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+  }
+  
+  .premium-card:hover {
+    @apply border-[#FF5A1F]/30;
+    box-shadow: 0 8px 40px rgba(255, 90, 31, 0.15);
+    transform: translateY(-4px);
+  }
+  
+  /* Premium Button */
+  .btn-premium {
+    @apply px-6 py-3 rounded-lg font-semibold transition-all duration-300;
+    background: linear-gradient(135deg, #FF5A1F 0%, #FF3D00 100%);
+    box-shadow: 0 4px 20px rgba(255, 90, 31, 0.3);
+  }
+  
+  .btn-premium:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 30px rgba(255, 90, 31, 0.5);
+  }
+  
+  /* Premium Input */
+  .input-premium {
+    @apply bg-[#0A0A0A] border border-[#1E1E1E] rounded-lg px-4 py-3 text-white placeholder-zinc-500 transition-all duration-300;
+  }
+  
+  .input-premium:focus {
+    @apply border-[#FF5A1F] outline-none;
+    box-shadow: 0 0 0 3px rgba(255, 90, 31, 0.1);
+  }
+  
+  /* Gradient Text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-[#FF5A1F] to-[#FF3D00] bg-clip-text text-transparent;
+  }
+  
+  /* Premium Badge */
+  .badge-gold {
+    @apply bg-gradient-to-r from-yellow-500 to-yellow-600 text-white px-3 py-1 rounded-full text-xs font-semibold;
+  }
+  
+  .badge-silver {
+    @apply bg-gradient-to-r from-gray-300 to-gray-400 text-gray-900 px-3 py-1 rounded-full text-xs font-semibold;
+  }
+  
+  .badge-bronze {
+    @apply bg-gradient-to-r from-orange-600 to-orange-700 text-white px-3 py-1 rounded-full text-xs font-semibold;
+  }
+  
+  /* Scroll Reveal Animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  /* Premium Section */
+  .premium-section {
+    @apply relative overflow-hidden;
+    background: linear-gradient(180deg, #050505 0%, #0A0A0A 50%, #050505 100%);
+  }
+  
+  /* Premium Divider */
+  .premium-divider {
+    @apply h-px bg-gradient-to-r from-transparent via-[#1E1E1E] to-transparent;
   }
 }
