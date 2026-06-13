@@ -2,6 +2,19 @@ import NextAuth from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import axios from "axios";
 
+/**
+ * Decode a JWT payload without verification (just to read expiry).
+ * We only need the `exp` claim to know when the backend token expires.
+ */
+function getJwtExpiry(token: string): number {
+  try {
+    const payload = JSON.parse(Buffer.from(token.split(".")[1], "base64").toString());
+    return (payload.exp || 0) * 1000; // Convert seconds to milliseconds
+  } catch {
+    return 0;
+  }
+}
+
 const handler = NextAuth({
   providers: [
     CredentialsProvider({
@@ -47,11 +60,23 @@ const handler = NextAuth({
         token.displayName = user.displayName;
         token.role = user.role;
         token.token = user.token;
+        // Store the backend JWT expiry so we can invalidate the session
+        token.backendTokenExpiry = getJwtExpiry(user.token as string);
       }
+
+      // If the backend JWT has expired, clear the token to force re-login
+      if (token.backendTokenExpiry && Date.now() > (token.backendTokenExpiry as number)) {
+        return { ...token, token: "", error: "BackendTokenExpired" };
+      }
+
       return token;
     },
     async session({ session, token }) {
       if (token) {
+        // If the backend token is expired, signal the frontend to sign out
+        if (token.error === "BackendTokenExpired" || !token.token) {
+          session.error = "BackendTokenExpired";
+        }
         session.user.id = token.userId;
         session.user.displayName = token.displayName;
         session.user.role = token.role;
@@ -72,3 +97,4 @@ const handler = NextAuth({
 });
 
 export { handler as GET, handler as POST };
+

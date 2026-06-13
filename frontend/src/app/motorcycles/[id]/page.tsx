@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { useSession } from "next-auth/react";
-import { motion } from "framer-motion";
-import { Heart, ArrowLeft, TrendingUp, Zap, Gauge, Fuel, Settings, Shield, Eye, Wrench, Box, Disc, Award, Star } from "lucide-react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { Heart, ArrowLeft, TrendingUp, Zap, Gauge, Fuel, Settings, Shield, Eye, Wrench, Box, Disc, Award, Star, Volume2 } from "lucide-react";
 import { apiClient } from "@/lib/api";
 import Link from "next/link";
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
@@ -77,6 +77,54 @@ export default function MotorcycleDetailPage({ params }: { params: { id: string 
   const [inGarage, setInGarage] = useState(false);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState("overview");
+  const [isRevving, setIsRevving] = useState(false);
+
+  // Hash function to deterministically assign one of 15 real sounds to any bike model
+  const hashModelToSoundId = (modelName: string): number => {
+    let hash = 0;
+    for (let i = 0; i < modelName.length; i++) {
+      hash = modelName.charCodeAt(i) + ((hash << 5) - hash);
+    }
+    return (Math.abs(hash) % 15) + 1; // 1 to 15
+  };
+
+  const playRevSound = (style: string, model: string) => {
+    if (isRevving) return;
+    setIsRevving(true);
+    
+    // First, try to play the EXACT sound for this specific bike if the user has provided it
+    const exactSoundUrl = `/sounds/${model.toLowerCase().replace(/[^a-z0-9]/g, '-')}.mp3`;
+    const audio = new Audio(exactSoundUrl);
+    
+    audio.oncanplaythrough = () => {
+      audio.volume = 0.8;
+      audio.play();
+      setTimeout(() => setIsRevving(false), 3000);
+    };
+
+    audio.onerror = () => {
+      // FALLBACK: Use a deterministic real audio clip from our library of 15 engine sounds
+      const soundId = hashModelToSoundId(model);
+      const fallbackAudio = new Audio(`/sounds/engine_${soundId}.mp3`);
+      fallbackAudio.volume = 0.8;
+      fallbackAudio.play().catch(e => console.error("Audio play failed:", e));
+      setTimeout(() => setIsRevving(false), 3000);
+    };
+    
+    // Trigger the load to check if the file exists
+    audio.load();
+  };
+
+  // Scroll Animation Hooks
+  const heroRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const heroY = useTransform(scrollYProgress, [0, 1], ["0%", "40%"]);
+  const heroOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.2]);
+  const cardY = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+  const cardOpacity = useTransform(scrollYProgress, [0, 1], [1, 0]);
 
   const fetchMotorcycle = useCallback(async () => {
     try {
@@ -115,7 +163,7 @@ export default function MotorcycleDetailPage({ params }: { params: { id: string 
   const checkGarageStatus = useCallback(async () => {
     try {
       const res = await apiClient.get("/api/v1/garage");
-      setInGarage(res.data.some((item: { motorcycleId: string }) => item.motorcycleId === params.id));
+      setInGarage(res.data.some((item: { motorcycle: { id: string } }) => item.motorcycle.id === params.id));
     } catch (error) {
       console.error("Failed to check garage status:", error);
     }
@@ -138,7 +186,7 @@ export default function MotorcycleDetailPage({ params }: { params: { id: string 
         await apiClient.delete(`/api/v1/garage/${params.id}`);
         setInGarage(false);
       } else {
-        await apiClient.post("/api/v1/garage", { motorcycleId: params.id });
+        await apiClient.post(`/api/v1/garage/${params.id}`);
         setInGarage(true);
       }
     } catch (error) {
@@ -277,10 +325,11 @@ export default function MotorcycleDetailPage({ params }: { params: { id: string 
       </header>
 
       {/* Hero Section */}
-      <div className="relative pt-20">
+      <div ref={heroRef} className="relative pt-20">
         <div className="aspect-[21/9] max-h-[600px] bg-[#0A0A0A] relative overflow-hidden">
           {motorcycle.heroImageUrl ? (
-            <img
+            <motion.img
+              style={{ y: heroY, opacity: heroOpacity }}
               src={motorcycle.heroImageUrl}
               alt={`${motorcycle.make} ${motorcycle.model}`}
               className="w-full h-full object-cover"
@@ -301,8 +350,17 @@ export default function MotorcycleDetailPage({ params }: { params: { id: string 
             <div className="mx-auto max-w-7xl">
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
+                animate={
+                  isRevving
+                    ? { x: [-3, 3, -3, 3, 0], y: [-1, 1, -1, 1, 0] }
+                    : { opacity: 1, y: 0 }
+                }
+                transition={
+                  isRevving
+                    ? { duration: 0.1, repeat: 25, repeatType: "mirror" }
+                    : { duration: 0.6 }
+                }
+                style={{ y: isRevving ? 0 : cardY, opacity: cardOpacity }}
                 className="glass-dark rounded-2xl p-6 md:p-8 border border-white/5"
               >
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
@@ -317,8 +375,22 @@ export default function MotorcycleDetailPage({ params }: { params: { id: string 
                     </div>
                     <h1 className="text-4xl md:text-5xl font-bold text-white mb-2">{motorcycle.model}</h1>
                     {motorcycle.tagLine && (
-                      <p className="text-lg text-zinc-400 italic">&ldquo;{motorcycle.tagLine}&rdquo;</p>
+                      <p className="text-lg text-zinc-400 italic mb-4">&ldquo;{motorcycle.tagLine}&rdquo;</p>
                     )}
+                    
+                    {/* Rev Engine Button */}
+                    <button
+                      onClick={() => playRevSound(motorcycle.style, motorcycle.model)}
+                      disabled={isRevving}
+                      className={`inline-flex items-center gap-2 px-4 py-2 rounded-full font-bold text-sm transition-all duration-300 ${
+                        isRevving
+                          ? "bg-[#FF5A1F] text-white shadow-[0_0_20px_rgba(255,90,31,0.6)]"
+                          : "bg-white/10 text-white hover:bg-white/20 border border-white/10 hover:border-[#FF5A1F]/50"
+                      }`}
+                    >
+                      <Volume2 className={`h-4 w-4 ${isRevving ? "animate-pulse" : ""}`} />
+                      {isRevving ? "Revving..." : "Rev Engine"}
+                    </button>
                   </div>
                   {motorcycle.latestExShowroomPrice && (
                     <div className="text-left md:text-right">

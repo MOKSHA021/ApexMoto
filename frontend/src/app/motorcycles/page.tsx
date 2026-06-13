@@ -21,12 +21,31 @@ interface Motorcycle {
   latestExShowroomPrice: number | null;
   latestOnRoadPrice: number | null;
   priceCity: string | null;
-  specs?: {
-    max_power_ps?: number;
-    max_torque_nm?: number;
-    mileage_kmpl?: number;
-    kerb_weight_kg?: number;
-  };
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  specs?: Record<string, any>;
+}
+
+/** Parse the leading numeric portion from a spec value like "20.2 PS" → 20.2 */
+function parseSpecNumber(value: unknown): number {
+  if (value == null) return 0;
+  if (typeof value === 'number') return value;
+  const match = String(value).match(/([\d.]+)/);
+  return match ? parseFloat(match[1]) : 0;
+}
+
+/** Extract flat spec values from the nested categorized spec data returned by the API */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function extractSpecValue(specs: Record<string, any> | undefined, category: string, key: string): number {
+  if (!specs) return 0;
+  // First try flat keys (if backend has been updated)
+  const flatKey = key;
+  if (typeof specs[flatKey] === 'number') return specs[flatKey];
+  // Then try nested category keys (current API format)
+  const cat = specs[category];
+  if (cat && typeof cat === 'object') {
+    return parseSpecNumber(cat[key]);
+  }
+  return 0;
 }
 
 const CATEGORIES = [
@@ -72,7 +91,7 @@ function MotorcyclesContent() {
   const fetchGarage = useCallback(async () => {
     try {
       const res = await apiClient.get("/api/v1/garage");
-      const ids = new Set(res.data.map((item: { motorcycleId: string }) => item.motorcycleId)) as Set<string>;
+      const ids = new Set(res.data.map((item: { motorcycle: { id: string } }) => item.motorcycle.id)) as Set<string>;
       setGarageIds(ids);
     } catch (error) {
       console.error("Failed to fetch garage:", error);
@@ -104,7 +123,7 @@ function MotorcyclesContent() {
           return next;
         });
       } else {
-        await apiClient.post("/api/v1/garage", { motorcycleId });
+        await apiClient.post(`/api/v1/garage/${motorcycleId}`);
         setGarageIds((prev) => new Set(prev).add(motorcycleId));
       }
     } catch (error) {
@@ -355,10 +374,10 @@ function MotorcyclesContent() {
                 heroImageUrl={motorcycle.heroImageUrl}
                 tagLine={motorcycle.tagLine || ""}
                 basePrice={motorcycle.latestExShowroomPrice || 0}
-                maxPowerPs={motorcycle.specs?.max_power_ps || 0}
-                maxTorqueNm={motorcycle.specs?.max_torque_nm || 0}
-                mileageKmpl={motorcycle.specs?.mileage_kmpl || 0}
-                kerbWeightKg={motorcycle.specs?.kerb_weight_kg || 0}
+                maxPowerPs={extractSpecValue(motorcycle.specs, 'engine', 'max_power') || extractSpecValue(motorcycle.specs, '', 'max_power_ps')}
+                maxTorqueNm={extractSpecValue(motorcycle.specs, 'engine', 'max_torque') || extractSpecValue(motorcycle.specs, '', 'max_torque_nm')}
+                mileageKmpl={extractSpecValue(motorcycle.specs, 'fuel_system', 'mileage') || extractSpecValue(motorcycle.specs, '', 'mileage_kmpl')}
+                kerbWeightKg={extractSpecValue(motorcycle.specs, 'dimensions', 'kerb_weight') || extractSpecValue(motorcycle.specs, '', 'kerb_weight_kg')}
                 category={motorcycle.section}
                 isFeatured={index === 0}
                 isEditorChoice={index === 1}

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Heart, ArrowRight, Zap, Gauge, Fuel, Weight } from "lucide-react";
 import { useState, useEffect } from "react";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 
 interface PremiumBikeCardProps {
   id: string;
@@ -43,9 +44,37 @@ export default function PremiumBikeCard({
   const [isHovered, setIsHovered] = useState(false);
   const [localLiked, setLocalLiked] = useState(isLiked);
 
+  // 3D Tilt Logic
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+
+  const mouseXSpring = useSpring(x, { stiffness: 300, damping: 30 });
+  const mouseYSpring = useSpring(y, { stiffness: 300, damping: 30 });
+
+  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["10deg", "-10deg"]);
+  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-10deg", "10deg"]);
+  const glareX = useTransform(mouseXSpring, [-0.5, 0.5], ["100%", "0%"]);
+  const glareY = useTransform(mouseYSpring, [-0.5, 0.5], ["100%", "0%"]);
+
   useEffect(() => {
     setLocalLiked(isLiked);
   }, [isLiked]);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const width = rect.width;
+    const height = rect.height;
+    const mouseX = e.clientX - rect.left;
+    const mouseY = e.clientY - rect.top;
+    x.set(mouseX / width - 0.5);
+    y.set(mouseY / height - 0.5);
+  };
+
+  const handleMouseLeave = () => {
+    setIsHovered(false);
+    x.set(0);
+    y.set(0);
+  };
 
   const formatPrice = (price: number) => {
     return `₹${(price / 100000).toFixed(2)}L`;
@@ -71,16 +100,34 @@ export default function PremiumBikeCard({
   };
 
   return (
-    <Link
-      href={`/motorcycles/${id}`}
-      className="group relative"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-    >
-      <div className="relative overflow-hidden rounded-2xl glass-dark border border-white/5 transition-all duration-500 hover:border-[#FF5A1F]/30 hover:shadow-premium-hover hover:-translate-y-2">
+    <Link href={`/motorcycles/${id}`} className="group block perspective-[1000px]">
+      <motion.div
+        className="relative overflow-hidden rounded-2xl glass-dark border border-white/5 transition-colors duration-500 hover:border-[#FF5A1F]/30"
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        style={{
+          rotateX,
+          rotateY,
+          transformStyle: "preserve-3d",
+        }}
+      >
+        {/* Dynamic Glare Effect */}
+        <motion.div
+          className="absolute inset-0 z-30 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+          style={{
+            background: "radial-gradient(circle at center, rgba(255,255,255,0.1) 0%, transparent 60%)",
+            left: glareX,
+            top: glareY,
+            transform: "translate(-50%, -50%)",
+            width: "200%",
+            height: "200%",
+          }}
+        />
+
         {/* Featured Badge */}
         {isFeatured && (
-          <div className="absolute top-4 left-4 z-20">
+          <div className="absolute top-4 left-4 z-20" style={{ transform: "translateZ(30px)" }}>
             <div className="badge-gold flex items-center gap-1.5 px-3 py-1.5 shadow-lg">
               <Zap className="h-3.5 w-3.5" />
               <span className="text-xs font-bold">Featured</span>
@@ -90,7 +137,7 @@ export default function PremiumBikeCard({
 
         {/* Editor's Choice Badge */}
         {isEditorChoice && (
-          <div className="absolute top-4 right-4 z-20">
+          <div className="absolute top-4 right-4 z-20" style={{ transform: "translateZ(30px)" }}>
             <div className="bg-gradient-to-r from-[#FF5A1F] to-[#FF3D00] text-white px-3 py-1.5 rounded-full text-xs font-bold shadow-lg">
               Editor&apos;s Choice
             </div>
@@ -107,7 +154,11 @@ export default function PremiumBikeCard({
             }
           }}
           className="absolute top-4 right-4 z-20 p-2 rounded-full glass-dark hover:bg-white/10 transition-colors"
-          style={{ right: isEditorChoice ? 'auto' : '1rem', left: isEditorChoice ? '1rem' : 'auto' }}
+          style={{ 
+            right: isEditorChoice ? 'auto' : '1rem', 
+            left: isEditorChoice ? '1rem' : 'auto',
+            transform: "translateZ(40px)"
+          }}
         >
           <Heart
             className={`h-4 w-4 transition-colors ${
@@ -125,10 +176,11 @@ export default function PremiumBikeCard({
             className={`w-full h-full object-cover transition-transform duration-700 ${
               isHovered ? "scale-110" : "scale-100"
             }`}
+            style={{ transform: "translateZ(20px) scale(1.05)" }}
           />
           
           {/* Category Badge */}
-          <div className="absolute bottom-4 left-4 z-20">
+          <div className="absolute bottom-4 left-4 z-20" style={{ transform: "translateZ(30px)" }}>
             <div
               className={`bg-gradient-to-r ${getCategoryColor(category)} text-white px-3 py-1.5 rounded-full text-xs font-bold shadow-lg`}
             >
@@ -138,7 +190,7 @@ export default function PremiumBikeCard({
         </div>
 
         {/* Content */}
-        <div className="p-6 space-y-4">
+        <div className="p-6 space-y-4 relative z-20 bg-[#050505]/50 backdrop-blur-sm" style={{ transform: "translateZ(10px)" }}>
           {/* Make & Model */}
           <div>
             <p className="text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-1">{make}</p>
@@ -196,13 +248,13 @@ export default function PremiumBikeCard({
           </div>
         </div>
 
-        {/* Hover Glow Effect */}
+        {/* Outer Glow Effect */}
         <div
           className={`absolute inset-0 bg-gradient-to-br from-[#FF5A1F]/5 to-[#FF3D00]/5 opacity-0 transition-opacity duration-500 ${
             isHovered ? "opacity-100" : "opacity-0"
           } pointer-events-none`}
         />
-      </div>
+      </motion.div>
     </Link>
   );
 }

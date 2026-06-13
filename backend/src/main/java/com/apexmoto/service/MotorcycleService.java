@@ -336,7 +336,7 @@ public class MotorcycleService {
         java.util.Map<String, Object> specs = null;
         try {
             specs = specRepo.findLatestByMotorcycleId(bike.getId())
-                    .map(com.apexmoto.entity.TechnicalSpecSnapshot::getSpecData)
+                    .map(snapshot -> extractFlatSpecs(snapshot.getSpecData()))
                     .orElse(null);
         } catch (Exception e) {}
 
@@ -358,6 +358,67 @@ public class MotorcycleService {
                 .updatedAt(bike.getUpdatedAt() != null ? bike.getUpdatedAt().toString() : null)
                 .specs(specs)
                 .build();
+    }
+
+    /**
+     * Extract flat numeric spec values from the nested categorized specData
+     * for quick display in the motorcycle grid cards.
+     *
+     * Parses values like "20.2 PS" → 20.2 and "195 kg" → 195.
+     */
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> extractFlatSpecs(Map<String, Object> specData) {
+        if (specData == null) return null;
+
+        Map<String, Object> flat = new HashMap<>();
+
+        // Extract max_power_ps from engine.max_power (e.g. "20.2 PS")
+        Object engineObj = specData.get("engine");
+        if (engineObj instanceof Map) {
+            Map<String, Object> engine = (Map<String, Object>) engineObj;
+            flat.put("max_power_ps", parseNumeric(engine.get("max_power")));
+            flat.put("max_torque_nm", parseNumeric(engine.get("max_torque")));
+        }
+
+        // Extract mileage_kmpl from fuel_system.mileage (e.g. "35 kmpl")
+        Object fuelObj = specData.get("fuel_system");
+        if (fuelObj instanceof Map) {
+            Map<String, Object> fuel = (Map<String, Object>) fuelObj;
+            flat.put("mileage_kmpl", parseNumeric(fuel.get("mileage")));
+        }
+
+        // Extract kerb_weight_kg from dimensions.kerb_weight (e.g. "195 kg")
+        Object dimObj = specData.get("dimensions");
+        if (dimObj instanceof Map) {
+            Map<String, Object> dims = (Map<String, Object>) dimObj;
+            flat.put("kerb_weight_kg", parseNumeric(dims.get("kerb_weight")));
+        }
+
+        return flat;
+    }
+
+    /**
+     * Parse the leading numeric portion from a spec value string.
+     * Handles: "20.2 PS" → 20.2, "195 kg" → 195.0, 42 → 42.0, null → 0.
+     */
+    private double parseNumeric(Object value) {
+        if (value == null) return 0;
+        if (value instanceof Number) return ((Number) value).doubleValue();
+        String s = value.toString().trim();
+        // Extract leading numeric portion (e.g. "20.2 PS" → "20.2")
+        StringBuilder sb = new StringBuilder();
+        for (char c : s.toCharArray()) {
+            if (Character.isDigit(c) || c == '.') {
+                sb.append(c);
+            } else if (sb.length() > 0) {
+                break;
+            }
+        }
+        try {
+            return sb.length() > 0 ? Double.parseDouble(sb.toString()) : 0;
+        } catch (NumberFormatException e) {
+            return 0;
+        }
     }
 
     private PriceHistoryResponse toPriceHistoryResponse(PriceHistory ph) {

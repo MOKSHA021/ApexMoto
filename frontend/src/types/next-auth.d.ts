@@ -9,6 +9,7 @@ declare module "next-auth" {
       token: string;
     } & DefaultSession["user"];
     token: string;
+    error?: string;
   }
 
   interface User extends DefaultUser {
@@ -25,5 +26,7 @@ declare module "next-auth/jwt" {
     displayName: string;
     role: string;
     token: string;
+    error?: string;
+    backendTokenExpiry?: number;
   }
 }

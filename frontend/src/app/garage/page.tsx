@@ -11,8 +11,7 @@ import { apiClient } from "@/lib/api";
 import Link from "next/link";
 
 interface GarageItem {
-  id: string;
-  motorcycleId: string;
+  garageItemId: string;
   addedAt: string;
   motorcycle: {
     id: string;
@@ -51,7 +50,7 @@ export default function GaragePage() {
   const removeFromGarage = async (motorcycleId: string) => {
     try {
       await apiClient.delete(`/api/v1/garage/${motorcycleId}`);
-      setGarageItems((prev) => prev.filter((item) => item.motorcycleId !== motorcycleId));
+      setGarageItems((prev) => prev.filter((item) => item.motorcycle.id !== motorcycleId));
     } catch (error) {
       console.error("Failed to remove from garage:", error);
     }
@@ -96,7 +95,7 @@ export default function GaragePage() {
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {garageItems.map((item, index) => (
               <motion.div
-                key={item.id}
+                key={item.garageItemId}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.05 }}
@@ -152,7 +151,7 @@ export default function GaragePage() {
                     <Button
                       variant="ghost"
                       size="icon"
-                      onClick={() => removeFromGarage(item.motorcycleId)}
+                      onClick={() => removeFromGarage(item.motorcycle.id)}
                       className="h-8 w-8 text-zinc-500 hover:text-red-500 hover:bg-red-500/10"
                     >
                       <Trash2 className="h-4 w-4" />
